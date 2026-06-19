@@ -21,32 +21,50 @@ Target DLL:      CMSIS_AGDI.dll V1.33.15.0
 Dialog DLL:      TCM.DLL V1.56.4.0
  
 <h2>Project:</h2>
-D:\25806\new-dart-game\gimbal_board\MDK-ARM\Gimbal_Board.uvprojx
+D:\25806\new-dart-game_2\gimbal_board\MDK-ARM\Gimbal_Board.uvprojx
 Project File Date:  04/06/2026
 
 <h2>Output:</h2>
 *** Using Compiler 'V5.06 update 6 (build 750)', folder: 'D:\mayor\Keil5\ARM\ARMCC\Bin'
 Build target 'Gimbal_Board'
+compiling Shoot_Task.c...
+../Gimbal_Board/App/motor.h(99): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Gimbal_Board/BSP/bsp_tim.h(9): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\Gimbal_Board\Tasks\Shoot_Task.c: 2 warnings, 0 errors
+compiling LOAD_Task.c...
+../Gimbal_Board/App/motor.h(99): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Gimbal_Board/App/dart_offset.h(19): warning:  #1-D: last line of file ends without a newline
+  #endif  
+..\Gimbal_Board\Tasks\LOAD_Task.c(28): warning:  #177-D: variable "Load_Ready_Flag"  was declared but never referenced
+  static uint8_t Load_Ready_Flag = 0;
+..\Gimbal_Board\Tasks\LOAD_Task.c(192): warning:  #177-D: function "Reset_All"  was declared but never referenced
+  static void Reset_All(void)
+..\Gimbal_Board\Tasks\LOAD_Task.c(42): warning:  #177-D: function "load"  was declared but never referenced
+  static void load(void);
+..\Gimbal_Board\Tasks\LOAD_Task.c: 5 warnings, 0 errors
 compiling DAIL_Task.c...
 ../Gimbal_Board/App/dart_offset.h(19): warning:  #1-D: last line of file ends without a newline
   #endif  
 ../Gimbal_Board/App/motor.h(99): warning:  #1-D: last line of file ends without a newline
   #endif
-..\Gimbal_Board\Tasks\DAIL_Task.c(163): warning:  #69-D: integer conversion resulted in truncation
-  		yaw_motor_data.target_speed_rpm = -slow_rate;
-..\Gimbal_Board\Tasks\DAIL_Task.c(167): warning:  #68-D: integer conversion resulted in a change of sign
-  		yaw_motor_data.target_speed_rpm = slow_rate;
-..\Gimbal_Board\Tasks\DAIL_Task.c(329): warning:  #1-D: last line of file ends without a newline
+..\Gimbal_Board\Tasks\DAIL_Task.c(172): warning:  #69-D: integer conversion resulted in truncation
+  		yaw->target_speed_rpm = -slow_rate;
+..\Gimbal_Board\Tasks\DAIL_Task.c(176): warning:  #68-D: integer conversion resulted in a change of sign
+  		yaw->target_speed_rpm = slow_rate;
+..\Gimbal_Board\Tasks\DAIL_Task.c(350): warning:  #1-D: last line of file ends without a newline
   }
-..\Gimbal_Board\Tasks\DAIL_Task.c(31): warning:  #177-D: function "Trigger_Yaw_Linear_Compensation"  was declared but never referenced
+..\Gimbal_Board\Tasks\DAIL_Task.c(32): warning:  #177-D: function "Trigger_Yaw_Linear_Compensation"  was declared but never referenced
   static void Trigger_Yaw_Linear_Compensation(void);
-..\Gimbal_Board\Tasks\DAIL_Task.c(37): warning:  #177-D: variable "route_tweak"  was declared but never referenced
+..\Gimbal_Board\Tasks\DAIL_Task.c(38): warning:  #177-D: variable "route_tweak"  was declared but never referenced
   static int8_t  route_tweak = 0;
 ..\Gimbal_Board\Tasks\DAIL_Task.c: 7 warnings, 0 errors
 linking...
-Program Size: Code=61260 RO-data=3800 RW-data=852 ZI-data=53396  
+Program Size: Code=61120 RO-data=3800 RW-data=852 ZI-data=53396  
 FromELF: creating hex file...
-"Gimbal_Board\Gimbal_Board.axf" - 0 Error(s), 7 Warning(s).
+"Gimbal_Board\Gimbal_Board.axf" - 0 Error(s), 14 Warning(s).
 
 <h2>Software Packages used:</h2>
 
@@ -78,41 +96,41 @@ Package Vendor: Keil
    * Component: ARM::CMSIS:CORE:5.5.0
 
    * Component: ARM::CMSIS:DSP:Source:1.15.0
-      Source file:   Source/TransformFunctions/TransformFunctions.c
-      Include file:  Include/arm_common_tables_f16.h
-      Source file:   Source/DistanceFunctions/DistanceFunctions.c
-      Source file:   Source/SupportFunctions/SupportFunctions.c
-      Source file:   Source/StatisticsFunctions/StatisticsFunctions.c
-      Include file:  Include/arm_math_f16.h
-      Include file:  Include/arm_const_structs.h
-      Source file:   Source/BasicMathFunctions/BasicMathFunctions.c
-      Source file:   Source/QuaternionMathFunctions/QuaternionMathFunctions.c
       Include file:  Include/arm_common_tables.h
-      Include file:  Include/arm_const_structs_f16.h
-      Include file:  Include/arm_math.h
-      Source file:   Source/ComplexMathFunctions/ComplexMathFunctions.c
+      Include file:  Include/arm_math_f16.h
+      Source file:   Source/BasicMathFunctions/BasicMathFunctions.c
       Source file:   Source/ControllerFunctions/ControllerFunctions.c
-      Source file:   Source/CommonTables/CommonTables.c
-      Source file:   Source/FastMathFunctions/FastMathFunctions.c
       Source file:   Source/FilteringFunctions/FilteringFunctions.c
+      Include file:  Include/arm_const_structs_f16.h
       Source file:   Source/MatrixFunctions/MatrixFunctions.c
+      Include file:  Include/arm_common_tables_f16.h
+      Include file:  Include/arm_math.h
+      Source file:   Source/QuaternionMathFunctions/QuaternionMathFunctions.c
       Source file:   Source/BayesFunctions/BayesFunctions.c
+      Source file:   Source/CommonTables/CommonTables.c
+      Source file:   Source/ComplexMathFunctions/ComplexMathFunctions.c
+      Source file:   Source/DistanceFunctions/DistanceFunctions.c
+      Source file:   Source/FastMathFunctions/FastMathFunctions.c
+      Include file:  Include/arm_const_structs.h
+      Source file:   Source/BasicMathFunctions/BasicMathFunctionsF16.c
+      Source file:   Source/ComplexMathFunctions/ComplexMathFunctionsF16.c
+      Source file:   Source/CommonTables/CommonTablesF16.c
+      Source file:   Source/SVMFunctions/SVMFunctionsF16.c
       Source file:   Source/SVMFunctions/SVMFunctions.c
-      Source file:   Source/FilteringFunctions/FilteringFunctionsF16.c
       Source file:   Source/TransformFunctions/TransformFunctionsF16.c
+      Source file:   Source/DistanceFunctions/DistanceFunctionsF16.c
       Source file:   Source/SupportFunctions/SupportFunctionsF16.c
+      Source file:   Source/SupportFunctions/SupportFunctions.c
+      Source file:   Source/TransformFunctions/TransformFunctions.c
+      Source file:   Source/FilteringFunctions/FilteringFunctionsF16.c
+      Source file:   Source/StatisticsFunctions/StatisticsFunctions.c
+      Source file:   Source/InterpolationFunctions/InterpolationFunctionsF16.c
+      Source file:   Source/StatisticsFunctions/StatisticsFunctionsF16.c
+      Source file:   Source/BayesFunctions/BayesFunctionsF16.c
       Source file:   Source/FastMathFunctions/FastMathFunctionsF16.c
       Source file:   Source/MatrixFunctions/MatrixFunctionsF16.c
-      Source file:   Source/DistanceFunctions/DistanceFunctionsF16.c
-      Source file:   Source/SVMFunctions/SVMFunctionsF16.c
-      Source file:   Source/StatisticsFunctions/StatisticsFunctionsF16.c
-      Source file:   Source/BasicMathFunctions/BasicMathFunctionsF16.c
       Source file:   Source/InterpolationFunctions/InterpolationFunctions.c
-      Source file:   Source/ComplexMathFunctions/ComplexMathFunctionsF16.c
-      Source file:   Source/BayesFunctions/BayesFunctionsF16.c
-      Source file:   Source/CommonTables/CommonTablesF16.c
-      Source file:   Source/InterpolationFunctions/InterpolationFunctionsF16.c
-Build Time Elapsed:  00:00:03
+Build Time Elapsed:  00:00:07
 </pre>
 </body>
 </html>
