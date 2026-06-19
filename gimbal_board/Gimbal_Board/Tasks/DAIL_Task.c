@@ -21,15 +21,16 @@ static void Yaw_Motor_Init(void);
 static void Trigger_Motor_Init(void);
 static void Yaw_Decision_Function(void);
 static void Trigger_Decision_Function(void);
-static void Manual_Mode(void);
-static void Scan_Mode(void);
+static void Manual_Mode(motor_data_t *yaw);
+static void Scan_Mode(motor_data_t *yaw);
+static void Track_Mode(motor_data_t *yaw);
 static void Pre_Recog_mode(void);
 static void Auto_Recog_Mode(void);
-static void Trigger_Length_manual_Revise(void);
+static void Trigger_Length_manual_Revise(motor_data_t *pitch);
 static void Trigger_Length_Auto_Revise(void);
-static void Trigger_Motor_Calculate(void);
+static void Trigger_Motor_Calculate(motor_data_t *pitch);
 static void Trigger_Yaw_Linear_Compensation(void);
-static void Route_Init_Function(void);
+static void Route_Init_Function(motor_data_t *pitch);
 
 int16_t route_step = 0;
 int8_t route_step_flag = 0;
@@ -79,15 +80,17 @@ static void Trigger_Motor_Init(void)
 
 static void Yaw_Decision_Function(void)
 {
+	motor_data_t *yaw = &yaw_motor_data;
+
 	if (rc_ctrl.rc.s[1] == 1)
 	{
 		if(rc_ctrl.rc.s[0] == 1 )
 		{
-		  yaw_motor_data.target_current = 0;
+		  yaw->target_current = 0;
 		}
 		else if (rc_ctrl.rc.s[0] == 2 || rc_ctrl.rc.s[0] == 3)
 		{
-		  Manual_Mode();
+		  Manual_Mode(yaw);
 		}
 	}
 	else if (rc_ctrl.rc.s[1] == 3 || rc_ctrl.rc.s[1] == 2)
@@ -117,59 +120,68 @@ static void Yaw_Decision_Function(void)
 
 static void Trigger_Decision_Function(void)
 {
+	motor_data_t *pitch = &pitch_motor_data;
 	if (rc_ctrl.rc.s[1])
 	{
 		if (rc_ctrl.rc.s[1] == 1)
 		{ 
 			if (rc_ctrl.rc.s[0] == 2)
 			{
-				Trigger_Length_manual_Revise();
+				Trigger_Length_manual_Revise(pitch);
 			}
 			if (rc_ctrl.rc.s[0] == 1)
 			{
-				pitch_motor_data.target_current = 0;
+				pitch->target_current = 0;
 			}
 			if (rc_ctrl.rc.s[0] == 3)
 			{
-				Route_Init_Function();
+				Route_Init_Function(pitch);
 			}
 		}
 		else if (rc_ctrl.rc.s[1] == 3 || rc_ctrl.rc.s[1] == 2)
 		{
-				if(Fire_State)
-				{
-					pitch_motor_data.target_current = 0;	
-				}
-				else
-				{
-					Trigger_Length_Auto_Revise();
-					pitch_motor_data.target_total_ecd = -route_step * 38912; 
-					Trigger_Motor_Calculate();	
-				}
+			if(Fire_State)
+			{
+				pitch->target_current = 0;	
+			}
+			else
+			{
+				Trigger_Length_Auto_Revise();
+				pitch->target_total_ecd = -route_step * -route_step * 38912; 
+				Trigger_Motor_Calculate(pitch);	
+			}
 		}
 	}	
 }
 
-static void Manual_Mode(void)
+/**
+ * @brief 手动模式
+ */
+static void Manual_Mode(motor_data_t *yaw)
 {
-	yaw_motor_data.target_speed_rpm = -rc_ctrl.rc.ch[2] * Remote_Coefficient;
-	yaw_motor_data.target_current = PID_calc(&yaw_speed_PID, yaw_motor_data.speed_rpm, yaw_motor_data.target_speed_rpm);
+	yaw->target_speed_rpm = -rc_ctrl.rc.ch[2] * Remote_Coefficient;
+	yaw->target_current = PID_calc(&yaw_speed_PID, yaw->speed_rpm, yaw->target_speed_rpm);
 }
-
-static void Scan_Mode(void)
+/**
+ * @brief 扫描模式
+ */
+static void Scan_Mode(motor_data_t *yaw)
 {
 	if (is_right == 1)
 	{
-		yaw_motor_data.target_speed_rpm = -slow_rate;
+		yaw->target_speed_rpm = -slow_rate;
 	}
 	else if(is_right == 0)
 	{
-		yaw_motor_data.target_speed_rpm = slow_rate;
+		yaw->target_speed_rpm = slow_rate;
 	}
-	yaw_motor_data.target_current = PID_calc(&yaw_speed_PID, yaw_motor_data.speed_rpm, yaw_motor_data.target_speed_rpm);   
+	yaw->target_current = PID_calc(&yaw_speed_PID, yaw->speed_rpm, yaw->target_speed_rpm);   
 }
 
-static void Track_Mode(void)
+/**
+ * @brief 追踪模式
+ */
+static void Track_Mode(motor_data_t *yaw)
 {
 	offset = Dart_Offset[Fire_Number].yaw_offset + visible_offset;
 	yaw_motor_data.target_speed_rpm = PID_calc(&yaw_angle_PID, Rocket_Data_Receive.pos_x, offset);
@@ -178,45 +190,50 @@ static void Track_Mode(void)
 
 static void Pre_Recog_mode(void)
 {
+	motor_data_t *yaw = &yaw_motor_data;
 	if (Rocket_Data_Receive.flag)
+	{
+		if (Rocket_Data_Receive.pos_x > 400)
 		{
-			if (Rocket_Data_Receive.pos_x > 400)
-			{
-				is_right = 0;
-				Scan_Mode();
-			}
-			else if (Rocket_Data_Receive.pos_x < -400)
-			{
-				is_right = 1;
-				Scan_Mode();
-			}
-			else if (float_abs(Rocket_Data_Receive.pos_x) < 400)
-			{
-				Track_Mode();
-			}
+			is_right = 0;
+			Scan_Mode(yaw);
 		}
-		else
+		else if (Rocket_Data_Receive.pos_x < -400)
 		{
-			yaw_motor_data.target_current = 0;
+			is_right = 1;
+			Scan_Mode(yaw);
 		}
+		else if (float_abs(Rocket_Data_Receive.pos_x) < 400)
+		{
+			Track_Mode(yaw);
+		}
+	}
+	else
+	{
+		yaw->target_current = 0;
+	}
 }
 
 static void Auto_Recog_Mode(void)
 {
 	static uint16_t Lock_Cnt = 0;
-	if (!Dart_Offset[Fire_Number].is_controlled)
+
+	motor_data_t *yaw = &yaw_motor_data;
+	Dart_Offset_t *current_dart = &Dart_Offset[Fire_Number];
+
+	if (!current_dart->is_controlled)
 	{
 		if (Rocket_Data_Receive.flag)
 		{
 			if (Rocket_Data_Receive.pos_x > 400)
 			{
 				is_right = 0;
-				Scan_Mode();
+				Scan_Mode(yaw);
 			}
 			else if (Rocket_Data_Receive.pos_x < -400)
 			{
 				is_right = 1;
-				Scan_Mode();
+				Scan_Mode(yaw);
 			}
 			else if (float_abs(Rocket_Data_Receive.pos_x) < 400)
 			{
@@ -233,62 +250,66 @@ static void Auto_Recog_Mode(void)
 				{
 					is_Lock = 0;
 				}
-				Track_Mode();
+				Track_Mode(yaw);
 			}
 		}
 		else
 		{
 //			is_Lock = 0;
-			yaw_motor_data.target_current = 0;
+			yaw->target_current = 0;
 		}
 	}
 	else
 	{
 		is_Lock = 1;
-		yaw_motor_data.target_current = 0;
+		yaw->target_current = 0;
 	}
 }
 
-static void Route_Init_Function(void)
+static void Route_Init_Function(motor_data_t *pitch)
 {
  if(pitch_init_flag)
  {
-	 static bool_t pitch_stall_flag = 1;
-	 if(pitch_stall_flag)
-	 {
-			pitch_motor_data.target_speed_rpm = -1000;
-			if(!pc6_state)
-			{
-				pitch_motor_data.target_speed_rpm = 0;
-				pitch_motor_data.target_current = 0;
-				pitch_stall_flag = 0;
-			}
-			pitch_motor_data.target_current = PID_calc(&M3508_LENGTH_SPEED, pitch_motor_data.speed_rpm, pitch_motor_data.target_speed_rpm);
-	 }
+	static bool_t pitch_stall_flag = 1;
+	if(pitch_stall_flag)
+	{
+		pitch->target_speed_rpm = -1000;
+		if(!pc6_state)
+		{
+			pitch->target_speed_rpm = 0;
+			pitch->target_current = 0;
+			pitch_stall_flag = 0;
+		}
+		pitch->target_current = PID_calc(&M3508_LENGTH_SPEED, pitch->speed_rpm, pitch->target_speed_rpm);
+	}
 
-	 else 
-	 {
-			is_caliberation = 0;
-		  total_ecd_zero(&pitch_motor_data);
-			pitch_init_flag = 0;
-   }
+	else 
+	{
+		is_caliberation = 0;
+		total_ecd_zero(pitch);
+		pitch_init_flag = 0;
+   	}
  }
 }
 
-
-static void Trigger_Length_manual_Revise(void)
+/**
+ * @brief 手动调节触发距离
+ */
+static void Trigger_Length_manual_Revise(motor_data_t *pitch)
 {
-	pitch_motor_data.target_speed_rpm = -rc_ctrl.rc.ch[3] * Remote_Coefficient;
-	pitch_motor_data.target_current = PID_calc(&M3508_LENGTH_SPEED, pitch_motor_data.speed_rpm, pitch_motor_data.target_speed_rpm);
+	pitch->target_speed_rpm = -rc_ctrl.rc.ch[3] * Remote_Coefficient;
+	pitch->target_current = PID_calc(&M3508_LENGTH_SPEED, pitch->speed_rpm, pitch->target_speed_rpm);
 }
 
 static void Trigger_Length_Auto_Revise(void)
 {
+	Dart_Offset_t *current = &Dart_Offset[Fire_Number];
+
 	if(pitch_flag)
 	{
 		if(Fire_Number > 0)
 		{
-			route_step += (Dart_Offset[Fire_Number].pitch_offset - Dart_Offset[Fire_Number-1].pitch_offset);
+			route_step += (current->pitch_offset - Dart_Offset[Fire_Number-1].pitch_offset);
 			pitch_flag = 0;
 		}
 	}
@@ -305,16 +326,16 @@ static void Trigger_Length_Auto_Revise(void)
 	}
 }
 
-static void Trigger_Motor_Calculate(void)
+static void Trigger_Motor_Calculate(motor_data_t *pitch)
 {
-	if (pitch_motor_data.target_total_ecd >= -30000000 && pitch_motor_data.target_total_ecd <= 300000000)
+	if (pitch->target_total_ecd >= -30000000 && pitch->target_total_ecd <= 300000000)
 	{
-		pitch_motor_data.target_speed_rpm = PID_calc(&M3508_LENGTH_POSITION, pitch_motor_data.total_ecd, pitch_motor_data.target_total_ecd);
-		pitch_motor_data.target_current = PID_calc(&M3508_LENGTH_SPEED, pitch_motor_data.speed_rpm, pitch_motor_data.target_speed_rpm);
+		pitch->target_speed_rpm = PID_calc(&M3508_LENGTH_POSITION, pitch->total_ecd, pitch->target_total_ecd);
+		pitch->target_current = PID_calc(&M3508_LENGTH_SPEED, pitch->speed_rpm, pitch->target_speed_rpm);
 	}
 	else
 	{
-		M3508_LENGTH_SPEED.out = 0;
+		pitch->target_current = 0;
 	}
 }
 

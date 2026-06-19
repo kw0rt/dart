@@ -1,6 +1,6 @@
 /****************************************************************
  * @file: 	Shoot_Task.c
- * @brief: 	?????FreeRTOS ????????????????????
+ * @brief: 	飞镖发射任务
  * 
  ******************************************************************/
 #include "Shoot_Task.h"
@@ -20,6 +20,7 @@ static void Dart_Glide(void);
 static void Trigger_Glide(void);
 static void Trigger_Reset(void);
 static void Dart_Set(void);
+static inline void Set_Filling_Device_PWM(uint16_t ch1_pwm, uint16_t ch2_pwm);
 
 typedef struct
 {
@@ -66,6 +67,18 @@ void Shoot_Task(void const *argument)
 	}
 }
 
+/**
+ * @brief PWM设置函数
+ * @param tim: TIM实例
+ * @param ch1_pwm: 通道1 PWM值
+ * @param ch2_pwm: 通道2 PWM值
+ */
+static inline void Set_Filling_Device_PWM(uint16_t ch1_pwm, uint16_t ch2_pwm)
+{
+    __HAL_TIM_SetCompare(&htim1, TIM_CHANNEL_1, ch1_pwm);
+    __HAL_TIM_SetCompare(&htim1, TIM_CHANNEL_2, ch2_pwm);
+}
+
 static void Trigger_Fire(void)
 {
 	if (Fire_State == 1)
@@ -78,51 +91,80 @@ static void Trigger_Fire(void)
 	}
 }
 
+/**
+ * @brief 装填设置 
+ * 根据Set_State的值设置装填设备的位置
+ */
 static void Dart_Set(void)
 {
-    if (Set_State == 1)
+    // 使用指针指向配置结构体
+    const shoot_pwm_config_t *cfg = &shoot_pwm_config;
+    
+    switch(Set_State)
     {
-        Filling_device_Up();
-    }
-    else if (Set_State == 0)
-    {
-        Filling_device_Down();
-    }
-    else if (Set_State == 2)
-    {
-        Filling_device_Middle();
+        case 0:  // 装填设备向下
+            Set_Filling_Device_PWM(cfg->filling_down_ch1_pwm, cfg->filling_down_ch2_pwm);
+            break;
+        case 1:  // 装填设备向上
+            Set_Filling_Device_PWM(cfg->filling_up_ch1_pwm, cfg->filling_up_ch2_pwm);
+            break;
+        case 2:  // 装填设备中间
+            Set_Filling_Device_PWM(cfg->filling_mid_ch1_pwm, cfg->filling_mid_ch2_pwm);
+            break;
+        default:
+            break;
     }
 }
 
+/**
+ * @brief 开火函数
+ */
 void Fire(void)
 {
-	TIM1->CCR4 = shoot_pwm_config.fire_pwm;
+	const shoot_pwm_config_t *cfg = &shoot_pwm_config;
+	TIM1->CCR4 = cfg->fire_pwm;
 }
 
+/**
+ * @brief 张力函数
+ */
 void Tension(void)
 {
-	TIM1->CCR4 = shoot_pwm_config.tension_pwm;
+	const shoot_pwm_config_t *cfg = &shoot_pwm_config;
+	TIM1->CCR4 = cfg->tension_pwm;
 }
 
+/**
+ * @brief 装填设备向下函数
+ */
 void Filling_device_Down(void)
 {
-	__HAL_TIM_SetCompare(&htim1, TIM_CHANNEL_1, shoot_pwm_config.filling_down_ch1_pwm);
-	__HAL_TIM_SetCompare(&htim1, TIM_CHANNEL_2, shoot_pwm_config.filling_down_ch2_pwm);
+	Set_Filling_Device_PWM(shoot_pwm_config.filling_down_ch1_pwm, 
+                          shoot_pwm_config.filling_down_ch2_pwm);
 }
 
-
+/**
+ * @brief 装填设备向上函数
+ */
 void Filling_device_Up(void)
 {
-	__HAL_TIM_SetCompare(&htim1, TIM_CHANNEL_1, shoot_pwm_config.filling_up_ch1_pwm);
-	__HAL_TIM_SetCompare(&htim1, TIM_CHANNEL_2, shoot_pwm_config.filling_up_ch2_pwm);
+	Set_Filling_Device_PWM(shoot_pwm_config.filling_up_ch1_pwm, 
+                          shoot_pwm_config.filling_up_ch2_pwm);
 }
 
+/**
+ * @brief 装填设备中间函数
+ */
 void Filling_device_Middle(void)
 {
-	__HAL_TIM_SetCompare(&htim1, TIM_CHANNEL_1, shoot_pwm_config.filling_mid_ch1_pwm);
-  __HAL_TIM_SetCompare(&htim1, TIM_CHANNEL_2, shoot_pwm_config.filling_mid_ch2_pwm);
+	Set_Filling_Device_PWM(shoot_pwm_config.filling_mid_ch1_pwm, 
+                          shoot_pwm_config.filling_mid_ch2_pwm);
 }
 
+/**
+ * @brief 飞镖滑行控制
+ * 用于控制飞镖的滑行状态，包括触发滑行和重置滑行
+ */
 static void Dart_Glide(void)
 {
     static uint8_t glide_active = 0;
@@ -148,12 +190,20 @@ static void Dart_Glide(void)
     }
 }
 
+/**
+ * @brief 触发滑行函数
+ */
 static void Trigger_Glide(void)
 {
-	TIM1->CCR3 = shoot_pwm_config.glide_pwm;
+	const shoot_pwm_config_t *cfg = &shoot_pwm_config;
+	TIM1->CCR3 = cfg->glide_pwm;
 }
 
+/**
+ * @brief 触发重置函数
+ */
 static void Trigger_Reset(void)
 {
-	TIM1->CCR3 = shoot_pwm_config.glide_reset_pwm; 
+	const shoot_pwm_config_t *cfg = &shoot_pwm_config;
+	TIM1->CCR3 = cfg->glide_reset_pwm;
 }

@@ -35,8 +35,8 @@ uint8_t Dart_launch_flag = 0;
 
 static void Load_Dicision_Function(void);
 static void Load_Motor_Init(void);
-static void Calculate_Load_Motor_Current_with_Target_Angle(void);
-static void Manual_Load(void);
+static void Calculate_Load_Motor_Current_with_Target_Angle(motor_data_t *left, motor_data_t *right);
+static void Manual_Load(motor_data_t *left, motor_data_t *right);
 static void Auto_Load_with_Filling(void);
 static void Reset_All(void);
 static void load(void);
@@ -71,7 +71,6 @@ static void Load_WaitReset(uint8_t *active, TickType_t *start_tick)
 
 void LOAD_Task(void const *argument)
 {
-	
 	Load_Motor_Init();
 	vTaskDelay(200);
 
@@ -86,19 +85,21 @@ void LOAD_Task(void const *argument)
 
 static void Load_Dicision_Function(void)
 {
-
+	motor_data_t *left = &load_motor_data[0];
+	motor_data_t *right = &load_motor_data[1];
+	
 	if (rc_ctrl.rc.s[1] == 1)
 	{
 		Speed_Ctrl = 0;
 		Trigger_Fire_Flag = 0;
 		if (rc_ctrl.rc.s[0] == 1 || rc_ctrl.rc.s[0] == 2)
 		{ 
-			load_motor_data[1].target_current = 0;
-			load_motor_data[0].target_current = 0;
+			right->target_current = 0;
+			left->target_current = 0;
 		}
 		else if (rc_ctrl.rc.s[0] == 3)
 		{
-			Manual_Load();
+			Manual_Load(left, right);
 		}
 	}
 	else if (rc_ctrl.rc.s[1] == 3)
@@ -106,7 +107,7 @@ static void Load_Dicision_Function(void)
 		if (rc_ctrl.rc.s[0] == 1)
 		{ 
 			Route_Init = 1;
-		  Set_State = 1;
+		    Set_State = 1;
 		}
 		else if (rc_ctrl.rc.s[0] == 3)
 		{
@@ -166,18 +167,19 @@ void Update_Dart_Config(uint8_t order, uint8_t dart_id, uint8_t dartflag, float 
 
 	uint8_t index = order - 1;
 
-	Dart_Offset[index].dart_id = dart_id;
-	Dart_Offset[index].is_controlled = dartflag ; // 1=有控镖, 0=无控镖
+	Dart_Offset_t *dart = &Dart_Offset[index];
+
+	dart->dart_id = dart_id;
+	dart->is_controlled = dartflag ; // 1=有控镖, 0=无控镖
+	dart->pitch_offset = pitchoffset;
 
 	if (dartflag == 0)
 	{
-		Dart_Offset[index].yaw_offset = yawoffset;
-		Dart_Offset[index].pitch_offset = pitchoffset;
+		dart->yaw_offset = yawoffset;
 	}
 	else
 	{
-		Dart_Offset[index].yaw_offset = 0.0f;
-		Dart_Offset[index].pitch_offset = pitchoffset;
+		dart->yaw_offset = 0.0f;
 	}
 }
 
@@ -226,32 +228,37 @@ static void Load_Motor_Init(void)
 	PID_init(&M3508_RIGHT_POSITION_LOW, PID_POSITION, m3508r_p_LOW_pid, M3508R_POSITION_LOW_MAX_OUT, M3508R_POSITION_LOW_MAX_IOUT);
 }
 
-static void Calculate_Load_Motor_Current_with_Target_Angle(void)
+/**
+ * @brief 计算装填电机的目标电流
+ * @param left: 左电机数据指针
+ * @param right: 右电机数据指针
+ */
+static void Calculate_Load_Motor_Current_with_Target_Angle(motor_data_t *left, motor_data_t *right)
 {
-	/*******快速模式*********/
 	if (Speed_Ctrl == 0)
 	{
-		load_motor_data[0].target_speed_rpm = PID_calc(&M3508_LEFT_POSITION, load_motor_data[0].total_ecd, load_motor_data[0].target_total_ecd);
-		load_motor_data[1].target_speed_rpm = PID_calc(&M3508_RIGHT_POSITION, load_motor_data[1].total_ecd, load_motor_data[1].target_total_ecd);
-		load_motor_data[0].target_current = PID_calc(&M3508_LEFT_SPEED, load_motor_data[0].speed_rpm, load_motor_data[0].target_speed_rpm);	 // 左上膛电机是3
-		load_motor_data[1].target_current = PID_calc(&M3508_RIGHT_SPEED, load_motor_data[1].speed_rpm, load_motor_data[1].target_speed_rpm); // 右上膛电机是4
+		left->target_speed_rpm = PID_calc(&M3508_LEFT_POSITION, left->total_ecd, left->target_total_ecd);
+		right->target_speed_rpm = PID_calc(&M3508_RIGHT_POSITION, right->total_ecd, right->target_total_ecd);
+		left->target_current = PID_calc(&M3508_LEFT_SPEED, left->speed_rpm, left->target_speed_rpm);
+		right->target_current = PID_calc(&M3508_RIGHT_SPEED, right->speed_rpm, right->target_speed_rpm);
 	}
-	/*******慢速模式*********/
 	if (Speed_Ctrl == 1)
 	{
-		load_motor_data[0].target_speed_rpm = PID_calc(&M3508_LEFT_POSITION_LOW, load_motor_data[0].total_ecd, load_motor_data[0].target_total_ecd);
-		load_motor_data[1].target_speed_rpm = PID_calc(&M3508_RIGHT_POSITION_LOW, load_motor_data[1].total_ecd, load_motor_data[1].target_total_ecd);
-		load_motor_data[0].target_current = PID_calc(&M3508_LEFT_SPEED_LOW, load_motor_data[0].speed_rpm, load_motor_data[0].target_speed_rpm);	 // 左上膛电机是3
-		load_motor_data[1].target_current = PID_calc(&M3508_RIGHT_SPEED_LOW, load_motor_data[1].speed_rpm, load_motor_data[1].target_speed_rpm); // 右上膛电机是4
+		left->target_speed_rpm = PID_calc(&M3508_LEFT_POSITION_LOW, left->total_ecd, left->target_total_ecd);
+		right->target_speed_rpm = PID_calc(&M3508_RIGHT_POSITION_LOW, right->total_ecd, right->target_total_ecd);
+		left->target_current = PID_calc(&M3508_LEFT_SPEED_LOW, left->speed_rpm, left->target_speed_rpm);
+		right->target_current = PID_calc(&M3508_RIGHT_SPEED_LOW, right->speed_rpm, right->target_speed_rpm);
 	}
 }
 
-// 手动
-static void Manual_Load(void)
+/**
+ * @brief 手动装填函数
+ */
+static void Manual_Load(motor_data_t *left, motor_data_t *right)
 {
-	load_motor_data[0].target_total_ecd = load_motor_data[0].target_total_ecd - (int)(rc_ctrl.rc.ch[1]);
-	load_motor_data[1].target_total_ecd = load_motor_data[1].target_total_ecd + (int)(rc_ctrl.rc.ch[1]);
-	Calculate_Load_Motor_Current_with_Target_Angle();
+	left->target_total_ecd = left->target_total_ecd - (int)(rc_ctrl.rc.ch[1]);
+	right->target_total_ecd = right->target_total_ecd + (int)(rc_ctrl.rc.ch[1]);
+	Calculate_Load_Motor_Current_with_Target_Angle(left, right);
 }
 
 static void Auto_Load_ctrl(void)
@@ -267,14 +274,17 @@ static void Auto_Load_ctrl(void)
 	static TickType_t post_fire_start_tick = 0;
 	static uint8_t post_fire_wait_active = 0;
 
+	motor_data_t *left = &load_motor_data[0];
+	motor_data_t *right = &load_motor_data[1];
+
 	switch (Load_State)
 	{
 		case 1:
 		{
 			Speed_Ctrl = 0;
-			load_motor_data[0].target_total_ecd = PullToEnd_ecd;
-			load_motor_data[1].target_total_ecd = -PullToEnd_ecd;
-			if (load_motor_data[0].total_ecd > isPullToEnd_ecd || load_motor_data[1].total_ecd < -isPullToEnd_ecd)
+			left->target_total_ecd = PullToEnd_ecd;
+			right->target_total_ecd = -PullToEnd_ecd;
+			if (left->total_ecd > isPullToEnd_ecd || right->total_ecd < -isPullToEnd_ecd)
 			{
 				if( Fire_Number >0 )
 				{
@@ -295,10 +305,10 @@ static void Auto_Load_ctrl(void)
 		case 2:
 		{ 
 			Speed_Ctrl = 1;
-			load_motor_data[0].target_total_ecd = PullToHead_ecd; 
-			load_motor_data[1].target_total_ecd = -PullToHead_ecd;
+			left->target_total_ecd = PullToHead_ecd; 
+			right->target_total_ecd = -PullToHead_ecd;
 
-			if ((load_motor_data[0].target_current < isLeaveTrigger_current && load_motor_data[0].total_ecd < isLeaveTrigger_ecd) || (load_motor_data[1].target_current > -isLeaveTrigger_current && load_motor_data[1].total_ecd > -isLeaveTrigger_ecd)) // 判断是否离开上单位置
+			if ((left->target_current < isLeaveTrigger_current && left->total_ecd < isLeaveTrigger_ecd) || (right->target_current > -isLeaveTrigger_current && right->total_ecd > -isLeaveTrigger_ecd)) // 判断是否离开上单位置
 			{
 				Load_State = 3;
 			}
@@ -311,10 +321,10 @@ static void Auto_Load_ctrl(void)
 				Set_State = 0;
 	  	}
 			Speed_Ctrl = 0;
-			load_motor_data[0].target_total_ecd = PullToHead_ecd1; 
-			load_motor_data[1].target_total_ecd = -PullToHead_ecd1;
+			left->target_total_ecd = PullToHead_ecd1; 
+			right->target_total_ecd = -PullToHead_ecd1;
 
-			if (load_motor_data[0].total_ecd < isPullToHead_ecd1 || load_motor_data[1].total_ecd > -isPullToHead_ecd1) 
+			if (left->total_ecd < isPullToHead_ecd1 || right->total_ecd > -isPullToHead_ecd1) 
 			{
 				Load_State = 4;
 			}
@@ -323,10 +333,10 @@ static void Auto_Load_ctrl(void)
 		case 4:
 		{
 			Speed_Ctrl = 1;
-			load_motor_data[0].target_total_ecd = PullToHead_ecd; 
-			load_motor_data[1].target_total_ecd = -PullToHead_ecd;
+			left->target_total_ecd = PullToHead_ecd; 
+			right->target_total_ecd = -PullToHead_ecd;
 
-			if (load_motor_data[0].total_ecd < isPullToHead_ecd || load_motor_data[1].total_ecd > -isPullToHead_ecd) 
+			if (left->total_ecd < isPullToHead_ecd || right->total_ecd > -isPullToHead_ecd) 
 			{
 				if (Load_WaitMs(&pull_head_wait_active, &pull_head_wait_start_tick, 1200))
 				{
@@ -455,7 +465,7 @@ static void Auto_Load_ctrl(void)
 		default:
 			break;
 	}
-	Calculate_Load_Motor_Current_with_Target_Angle();
+	Calculate_Load_Motor_Current_with_Target_Angle(left, right);
 }
 
 static void Auto_Load_with_Filling(void)
@@ -471,14 +481,17 @@ static void Auto_Load_with_Filling(void)
 	static TickType_t post_fire_start_tick = 0;
 	static uint8_t post_fire_wait_active = 0;
 
+	motor_data_t *left = &load_motor_data[0];
+	motor_data_t *right = &load_motor_data[1];
+
 	switch (Load_State)
 	{
 	case 1:
 	{
 		Speed_Ctrl = 0;
-		load_motor_data[0].target_total_ecd = PullToEnd_ecd;
-		load_motor_data[1].target_total_ecd = -PullToEnd_ecd;
-		if (load_motor_data[0].total_ecd > isPullToEnd_ecd || load_motor_data[1].total_ecd < -isPullToEnd_ecd)
+		left->target_total_ecd = PullToEnd_ecd;
+		right->target_total_ecd = -PullToEnd_ecd;
+		if (left->total_ecd > isPullToEnd_ecd || right->total_ecd < -isPullToEnd_ecd)
 		{
 			if( Fire_Number >0 )
 			{
@@ -499,10 +512,10 @@ static void Auto_Load_with_Filling(void)
 	case 2:
 	{
 		Speed_Ctrl = 1;
-		load_motor_data[0].target_total_ecd = PullToHead_ecd;
-		load_motor_data[1].target_total_ecd = -PullToHead_ecd;
+		left->target_total_ecd = PullToHead_ecd;
+		right->target_total_ecd = -PullToHead_ecd;
 
-		if ((load_motor_data[0].target_current < isLeaveTrigger_current && load_motor_data[0].total_ecd < isLeaveTrigger_ecd) || (load_motor_data[1].target_current > -isLeaveTrigger_current && load_motor_data[1].total_ecd > -isLeaveTrigger_ecd)) // 判断是否离开上单位置
+		if ((left->target_current < isLeaveTrigger_current && left->total_ecd < isLeaveTrigger_ecd) || (right->target_current > -isLeaveTrigger_current && right->total_ecd > -isLeaveTrigger_ecd)) // 判断是否离开上单位置
 		{
 			Load_State = 3;
 		}
@@ -515,10 +528,10 @@ static void Auto_Load_with_Filling(void)
 			Set_State = 0;
 	  	}
 		Speed_Ctrl = 0;
-		load_motor_data[0].target_total_ecd = PullToHead_ecd1; 
-		load_motor_data[1].target_total_ecd = -PullToHead_ecd1;
+		left->target_total_ecd = PullToHead_ecd1; 
+		right->target_total_ecd = -PullToHead_ecd1;
 
-		if (load_motor_data[0].total_ecd < isPullToHead_ecd1 || load_motor_data[1].total_ecd > -isPullToHead_ecd1) 
+		if (left->total_ecd < isPullToHead_ecd1 || right->total_ecd > -isPullToHead_ecd1) 
 		{
 			Load_State = 4;
 		}
@@ -527,10 +540,10 @@ static void Auto_Load_with_Filling(void)
 	case 4:
 	{
 		Speed_Ctrl = 1;
-		load_motor_data[0].target_total_ecd = PullToHead_ecd; 
-		load_motor_data[1].target_total_ecd = -PullToHead_ecd;
+		left->target_total_ecd = PullToHead_ecd; 
+		right->target_total_ecd = -PullToHead_ecd;
 
-		if (load_motor_data[0].total_ecd < isPullToHead_ecd || load_motor_data[1].total_ecd > -isPullToHead_ecd) 
+		if (left->total_ecd < isPullToHead_ecd || right->total_ecd > -isPullToHead_ecd) 
 		{
 			if (Load_WaitMs(&pull_head_wait_active, &pull_head_wait_start_tick, 400))
 			{
@@ -599,7 +612,7 @@ static void Auto_Load_with_Filling(void)
 	default:
 		break;
 	}
-	Calculate_Load_Motor_Current_with_Target_Angle();
+	Calculate_Load_Motor_Current_with_Target_Angle(left, right);
 }
 
 //static void Dart_Launch(void)
