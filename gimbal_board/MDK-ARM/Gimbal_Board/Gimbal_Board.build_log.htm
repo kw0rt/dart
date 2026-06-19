@@ -33,6 +33,22 @@ compiling Shoot_Task.c...
 ../Gimbal_Board/BSP/bsp_tim.h(9): warning:  #1-D: last line of file ends without a newline
   #endif
 ..\Gimbal_Board\Tasks\Shoot_Task.c: 2 warnings, 0 errors
+compiling DAIL_Task.c...
+../Gimbal_Board/App/dart_offset.h(19): warning:  #1-D: last line of file ends without a newline
+  #endif  
+../Gimbal_Board/App/motor.h(99): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\Gimbal_Board\Tasks\DAIL_Task.c(172): warning:  #69-D: integer conversion resulted in truncation
+  		yaw->target_speed_rpm = -slow_rate;
+..\Gimbal_Board\Tasks\DAIL_Task.c(176): warning:  #68-D: integer conversion resulted in a change of sign
+  		yaw->target_speed_rpm = slow_rate;
+..\Gimbal_Board\Tasks\DAIL_Task.c(351): warning:  #1-D: last line of file ends without a newline
+  }
+..\Gimbal_Board\Tasks\DAIL_Task.c(32): warning:  #177-D: function "Trigger_Yaw_Linear_Compensation"  was declared but never referenced
+  static void Trigger_Yaw_Linear_Compensation(void);
+..\Gimbal_Board\Tasks\DAIL_Task.c(38): warning:  #177-D: variable "route_tweak"  was declared but never referenced
+  static int8_t  route_tweak = 0;
+..\Gimbal_Board\Tasks\DAIL_Task.c: 7 warnings, 0 errors
 compiling LOAD_Task.c...
 ../Gimbal_Board/App/motor.h(99): warning:  #1-D: last line of file ends without a newline
   #endif
@@ -45,22 +61,6 @@ compiling LOAD_Task.c...
 ..\Gimbal_Board\Tasks\LOAD_Task.c(42): warning:  #177-D: function "load"  was declared but never referenced
   static void load(void);
 ..\Gimbal_Board\Tasks\LOAD_Task.c: 5 warnings, 0 errors
-compiling DAIL_Task.c...
-../Gimbal_Board/App/dart_offset.h(19): warning:  #1-D: last line of file ends without a newline
-  #endif  
-../Gimbal_Board/App/motor.h(99): warning:  #1-D: last line of file ends without a newline
-  #endif
-..\Gimbal_Board\Tasks\DAIL_Task.c(172): warning:  #69-D: integer conversion resulted in truncation
-  		yaw->target_speed_rpm = -slow_rate;
-..\Gimbal_Board\Tasks\DAIL_Task.c(176): warning:  #68-D: integer conversion resulted in a change of sign
-  		yaw->target_speed_rpm = slow_rate;
-..\Gimbal_Board\Tasks\DAIL_Task.c(350): warning:  #1-D: last line of file ends without a newline
-  }
-..\Gimbal_Board\Tasks\DAIL_Task.c(32): warning:  #177-D: function "Trigger_Yaw_Linear_Compensation"  was declared but never referenced
-  static void Trigger_Yaw_Linear_Compensation(void);
-..\Gimbal_Board\Tasks\DAIL_Task.c(38): warning:  #177-D: variable "route_tweak"  was declared but never referenced
-  static int8_t  route_tweak = 0;
-..\Gimbal_Board\Tasks\DAIL_Task.c: 7 warnings, 0 errors
 linking...
 Program Size: Code=61120 RO-data=3800 RW-data=852 ZI-data=53396  
 FromELF: creating hex file...
@@ -130,7 +130,7 @@ Package Vendor: Keil
       Source file:   Source/FastMathFunctions/FastMathFunctionsF16.c
       Source file:   Source/MatrixFunctions/MatrixFunctionsF16.c
       Source file:   Source/InterpolationFunctions/InterpolationFunctions.c
-Build Time Elapsed:  00:00:07
+Build Time Elapsed:  00:00:03
 </pre>
 </body>
 </html>

@@ -242,7 +242,7 @@ static void Calculate_Load_Motor_Current_with_Target_Angle(motor_data_t *left, m
 		left->target_current = PID_calc(&M3508_LEFT_SPEED, left->speed_rpm, left->target_speed_rpm);
 		right->target_current = PID_calc(&M3508_RIGHT_SPEED, right->speed_rpm, right->target_speed_rpm);
 	}
-	if (Speed_Ctrl == 1)
+	else if (Speed_Ctrl == 1)
 	{
 		left->target_speed_rpm = PID_calc(&M3508_LEFT_POSITION_LOW, left->total_ecd, left->target_total_ecd);
 		right->target_speed_rpm = PID_calc(&M3508_RIGHT_POSITION_LOW, right->total_ecd, right->target_total_ecd);

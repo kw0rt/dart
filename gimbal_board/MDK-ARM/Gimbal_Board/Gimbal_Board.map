@@ -1891,12 +1891,6 @@ Section Cross References
     shoot_task.o(i.Dart_Set) refers to shoot_task.o(i.Set_Filling_Device_PWM) for Set_Filling_Device_PWM
     shoot_task.o(i.Dart_Set) refers to shoot_task.o(.data) for .data
     shoot_task.o(i.Dart_Set) refers to load_task.o(.data) for Set_State
-    shoot_task.o(i.Filling_device_Down) refers to shoot_task.o(i.Set_Filling_Device_PWM) for Set_Filling_Device_PWM
-    shoot_task.o(i.Filling_device_Down) refers to shoot_task.o(.data) for .data
-    shoot_task.o(i.Filling_device_Middle) refers to shoot_task.o(i.Set_Filling_Device_PWM) for Set_Filling_Device_PWM
-    shoot_task.o(i.Filling_device_Middle) refers to shoot_task.o(.data) for .data
-    shoot_task.o(i.Filling_device_Up) refers to shoot_task.o(i.Set_Filling_Device_PWM) for Set_Filling_Device_PWM
-    shoot_task.o(i.Filling_device_Up) refers to shoot_task.o(.data) for .data
     shoot_task.o(i.Fire) refers to shoot_task.o(.data) for .data
     shoot_task.o(i.Set_Filling_Device_PWM) refers to tim.o(.bss) for htim1
     shoot_task.o(i.Shoot_Task) refers to shoot_task.o(i.Trigger_Fire) for Trigger_Fire
@@ -1952,7 +1946,6 @@ Section Cross References
     dail_task.o(i.Track_Mode) refers to dail_task.o(.data) for .data
     dail_task.o(i.Track_Mode) refers to cboard_to_nuc_usbd_communication.o(.bss) for Rocket_Data_Receive
     dail_task.o(i.Track_Mode) refers to dail_task.o(.bss) for .bss
-    dail_task.o(i.Track_Mode) refers to motor.o(.bss) for yaw_motor_data
     dail_task.o(i.Trigger_Decision_Function) refers to dail_task.o(i.Trigger_Length_manual_Revise) for Trigger_Length_manual_Revise
     dail_task.o(i.Trigger_Decision_Function) refers to dail_task.o(i.Route_Init_Function) for Route_Init_Function
     dail_task.o(i.Trigger_Decision_Function) refers to dail_task.o(i.Trigger_Length_Auto_Revise) for Trigger_Length_Auto_Revise
@@ -4582,9 +4575,6 @@ Removing Unused input sections from the image.
     Removing shoot_task.o(.rev16_text), (4 bytes).
     Removing shoot_task.o(.revsh_text), (4 bytes).
     Removing shoot_task.o(.rrx_text), (6 bytes).
-    Removing shoot_task.o(i.Filling_device_Down), (16 bytes).
-    Removing shoot_task.o(i.Filling_device_Middle), (16 bytes).
-    Removing shoot_task.o(i.Filling_device_Up), (16 bytes).
     Removing dail_task.o(.rev16_text), (4 bytes).
     Removing dail_task.o(.revsh_text), (4 bytes).
     Removing dail_task.o(.rrx_text), (6 bytes).
@@ -5652,7 +5642,7 @@ Removing Unused input sections from the image.
     Removing ahrs.o(i.get_roll), (82 bytes).
     Removing ahrs.o(i.get_yaw), (82 bytes).
 
-1926 unused section(s) (total 1084794 bytes) removed from the image.
+1923 unused section(s) (total 1084746 bytes) removed from the image.
 
 ==============================================================================
 
@@ -6410,18 +6400,18 @@ Image Symbol Table
     i.Tension                                0x08009498   Section        0  shoot_task.o(i.Tension)
     i.Track_Mode                             0x080094ac   Section        0  dail_task.o(i.Track_Mode)
     Track_Mode                               0x080094ad   Thumb Code   102  dail_task.o(i.Track_Mode)
-    i.Trigger_Decision_Function              0x08009530   Section        0  dail_task.o(i.Trigger_Decision_Function)
-    Trigger_Decision_Function                0x08009531   Thumb Code   100  dail_task.o(i.Trigger_Decision_Function)
-    i.Trigger_Fire                           0x080095a4   Section        0  shoot_task.o(i.Trigger_Fire)
-    Trigger_Fire                             0x080095a5   Thumb Code    16  shoot_task.o(i.Trigger_Fire)
-    i.Trigger_Glide                          0x080095b8   Section        0  shoot_task.o(i.Trigger_Glide)
-    Trigger_Glide                            0x080095b9   Thumb Code    10  shoot_task.o(i.Trigger_Glide)
-    i.Trigger_Length_Auto_Revise             0x080095cc   Section        0  dail_task.o(i.Trigger_Length_Auto_Revise)
-    Trigger_Length_Auto_Revise               0x080095cd   Thumb Code   124  dail_task.o(i.Trigger_Length_Auto_Revise)
-    i.Trigger_Length_manual_Revise           0x08009660   Section        0  dail_task.o(i.Trigger_Length_manual_Revise)
-    Trigger_Length_manual_Revise             0x08009661   Thumb Code    78  dail_task.o(i.Trigger_Length_manual_Revise)
-    i.Trigger_Motor_Calculate                0x080096b8   Section        0  dail_task.o(i.Trigger_Motor_Calculate)
-    Trigger_Motor_Calculate                  0x080096b9   Thumb Code    96  dail_task.o(i.Trigger_Motor_Calculate)
+    i.Trigger_Decision_Function              0x0800952c   Section        0  dail_task.o(i.Trigger_Decision_Function)
+    Trigger_Decision_Function                0x0800952d   Thumb Code    96  dail_task.o(i.Trigger_Decision_Function)
+    i.Trigger_Fire                           0x080095a0   Section        0  shoot_task.o(i.Trigger_Fire)
+    Trigger_Fire                             0x080095a1   Thumb Code    16  shoot_task.o(i.Trigger_Fire)
+    i.Trigger_Glide                          0x080095b4   Section        0  shoot_task.o(i.Trigger_Glide)
+    Trigger_Glide                            0x080095b5   Thumb Code    10  shoot_task.o(i.Trigger_Glide)
+    i.Trigger_Length_Auto_Revise             0x080095c8   Section        0  dail_task.o(i.Trigger_Length_Auto_Revise)
+    Trigger_Length_Auto_Revise               0x080095c9   Thumb Code   124  dail_task.o(i.Trigger_Length_Auto_Revise)
+    i.Trigger_Length_manual_Revise           0x0800965c   Section        0  dail_task.o(i.Trigger_Length_manual_Revise)
+    Trigger_Length_manual_Revise             0x0800965d   Thumb Code    78  dail_task.o(i.Trigger_Length_manual_Revise)
+    i.Trigger_Motor_Calculate                0x080096b4   Section        0  dail_task.o(i.Trigger_Motor_Calculate)
+    Trigger_Motor_Calculate                  0x080096b5   Thumb Code    98  dail_task.o(i.Trigger_Motor_Calculate)
     i.Trigger_Motor_Init                     0x08009724   Section        0  dail_task.o(i.Trigger_Motor_Init)
     Trigger_Motor_Init                       0x08009725   Thumb Code    46  dail_task.o(i.Trigger_Motor_Init)
     i.Trigger_Reset                          0x0800976c   Section        0  shoot_task.o(i.Trigger_Reset)
@@ -7700,110 +7690,110 @@ Memory Map of the image
     Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
 
     0x08000000   0x08000000   0x00000188   Data   RO            3    RESET               startup_stm32f407xx.o
-    0x08000188   0x08000188   0x00000008   Code   RO        17179  * !!!main             c_w.l(__main.o)
-    0x08000190   0x08000190   0x00000034   Code   RO        17656    !!!scatter          c_w.l(__scatter.o)
-    0x080001c4   0x080001c4   0x0000005a   Code   RO        17654    !!dczerorl2         c_w.l(__dczerorl2.o)
+    0x08000188   0x08000188   0x00000008   Code   RO        17161  * !!!main             c_w.l(__main.o)
+    0x08000190   0x08000190   0x00000034   Code   RO        17638    !!!scatter          c_w.l(__scatter.o)
+    0x080001c4   0x080001c4   0x0000005a   Code   RO        17636    !!dczerorl2         c_w.l(__dczerorl2.o)
     0x0800021e   0x0800021e   0x00000002   PAD
-    0x08000220   0x08000220   0x0000001c   Code   RO        17658    !!handler_zi        c_w.l(__scatter_zi.o)
-    0x0800023c   0x0800023c   0x00000002   Code   RO        17593    .ARM.Collect$$libinit$$00000000  c_w.l(libinit.o)
-    0x0800023e   0x0800023e   0x00000004   Code   RO        17421    .ARM.Collect$$libinit$$00000001  c_w.l(libinit2.o)
-    0x08000242   0x08000242   0x00000000   Code   RO        17424    .ARM.Collect$$libinit$$00000004  c_w.l(libinit2.o)
-    0x08000242   0x08000242   0x00000000   Code   RO        17427    .ARM.Collect$$libinit$$0000000A  c_w.l(libinit2.o)
-    0x08000242   0x08000242   0x00000000   Code   RO        17429    .ARM.Collect$$libinit$$0000000C  c_w.l(libinit2.o)
-    0x08000242   0x08000242   0x00000000   Code   RO        17431    .ARM.Collect$$libinit$$0000000E  c_w.l(libinit2.o)
-    0x08000242   0x08000242   0x00000000   Code   RO        17434    .ARM.Collect$$libinit$$00000011  c_w.l(libinit2.o)
-    0x08000242   0x08000242   0x00000000   Code   RO        17436    .ARM.Collect$$libinit$$00000013  c_w.l(libinit2.o)
-    0x08000242   0x08000242   0x00000000   Code   RO        17438    .ARM.Collect$$libinit$$00000015  c_w.l(libinit2.o)
-    0x08000242   0x08000242   0x00000000   Code   RO        17440    .ARM.Collect$$libinit$$00000017  c_w.l(libinit2.o)
-    0x08000242   0x08000242   0x00000000   Code   RO        17442    .ARM.Collect$$libinit$$00000019  c_w.l(libinit2.o)
-    0x08000242   0x08000242   0x00000000   Code   RO        17444    .ARM.Collect$$libinit$$0000001B  c_w.l(libinit2.o)
-    0x08000242   0x08000242   0x00000000   Code   RO        17446    .ARM.Collect$$libinit$$0000001D  c_w.l(libinit2.o)
-    0x08000242   0x08000242   0x00000000   Code   RO        17448    .ARM.Collect$$libinit$$0000001F  c_w.l(libinit2.o)
-    0x08000242   0x08000242   0x00000000   Code   RO        17450    .ARM.Collect$$libinit$$00000021  c_w.l(libinit2.o)
-    0x08000242   0x08000242   0x00000000   Code   RO        17452    .ARM.Collect$$libinit$$00000023  c_w.l(libinit2.o)
-    0x08000242   0x08000242   0x00000000   Code   RO        17454    .ARM.Collect$$libinit$$00000025  c_w.l(libinit2.o)
-    0x08000242   0x08000242   0x00000000   Code   RO        17458    .ARM.Collect$$libinit$$0000002C  c_w.l(libinit2.o)
-    0x08000242   0x08000242   0x00000000   Code   RO        17460    .ARM.Collect$$libinit$$0000002E  c_w.l(libinit2.o)
-    0x08000242   0x08000242   0x00000000   Code   RO        17462    .ARM.Collect$$libinit$$00000030  c_w.l(libinit2.o)
-    0x08000242   0x08000242   0x00000000   Code   RO        17464    .ARM.Collect$$libinit$$00000032  c_w.l(libinit2.o)
-    0x08000242   0x08000242   0x00000002   Code   RO        17465    .ARM.Collect$$libinit$$00000033  c_w.l(libinit2.o)
-    0x08000244   0x08000244   0x00000002   Code   RO        17651    .ARM.Collect$$libshutdown$$00000000  c_w.l(libshutdown.o)
-    0x08000246   0x08000246   0x00000000   Code   RO        17609    .ARM.Collect$$libshutdown$$00000002  c_w.l(libshutdown2.o)
-    0x08000246   0x08000246   0x00000000   Code   RO        17611    .ARM.Collect$$libshutdown$$00000004  c_w.l(libshutdown2.o)
-    0x08000246   0x08000246   0x00000000   Code   RO        17614    .ARM.Collect$$libshutdown$$00000007  c_w.l(libshutdown2.o)
-    0x08000246   0x08000246   0x00000000   Code   RO        17617    .ARM.Collect$$libshutdown$$0000000A  c_w.l(libshutdown2.o)
-    0x08000246   0x08000246   0x00000000   Code   RO        17619    .ARM.Collect$$libshutdown$$0000000C  c_w.l(libshutdown2.o)
-    0x08000246   0x08000246   0x00000000   Code   RO        17622    .ARM.Collect$$libshutdown$$0000000F  c_w.l(libshutdown2.o)
-    0x08000246   0x08000246   0x00000002   Code   RO        17623    .ARM.Collect$$libshutdown$$00000010  c_w.l(libshutdown2.o)
-    0x08000248   0x08000248   0x00000000   Code   RO        17387    .ARM.Collect$$rtentry$$00000000  c_w.l(__rtentry.o)
-    0x08000248   0x08000248   0x00000000   Code   RO        17525    .ARM.Collect$$rtentry$$00000002  c_w.l(__rtentry2.o)
-    0x08000248   0x08000248   0x00000006   Code   RO        17537    .ARM.Collect$$rtentry$$00000004  c_w.l(__rtentry4.o)
-    0x0800024e   0x0800024e   0x00000000   Code   RO        17527    .ARM.Collect$$rtentry$$00000009  c_w.l(__rtentry2.o)
-    0x0800024e   0x0800024e   0x00000004   Code   RO        17528    .ARM.Collect$$rtentry$$0000000A  c_w.l(__rtentry2.o)
-    0x08000252   0x08000252   0x00000000   Code   RO        17530    .ARM.Collect$$rtentry$$0000000C  c_w.l(__rtentry2.o)
-    0x08000252   0x08000252   0x00000008   Code   RO        17531    .ARM.Collect$$rtentry$$0000000D  c_w.l(__rtentry2.o)
-    0x0800025a   0x0800025a   0x00000002   Code   RO        17596    .ARM.Collect$$rtexit$$00000000  c_w.l(rtexit.o)
-    0x0800025c   0x0800025c   0x00000000   Code   RO        17627    .ARM.Collect$$rtexit$$00000002  c_w.l(rtexit2.o)
-    0x0800025c   0x0800025c   0x00000004   Code   RO        17628    .ARM.Collect$$rtexit$$00000003  c_w.l(rtexit2.o)
-    0x08000260   0x08000260   0x00000006   Code   RO        17629    .ARM.Collect$$rtexit$$00000004  c_w.l(rtexit2.o)
+    0x08000220   0x08000220   0x0000001c   Code   RO        17640    !!handler_zi        c_w.l(__scatter_zi.o)
+    0x0800023c   0x0800023c   0x00000002   Code   RO        17575    .ARM.Collect$$libinit$$00000000  c_w.l(libinit.o)
+    0x0800023e   0x0800023e   0x00000004   Code   RO        17403    .ARM.Collect$$libinit$$00000001  c_w.l(libinit2.o)
+    0x08000242   0x08000242   0x00000000   Code   RO        17406    .ARM.Collect$$libinit$$00000004  c_w.l(libinit2.o)
+    0x08000242   0x08000242   0x00000000   Code   RO        17409    .ARM.Collect$$libinit$$0000000A  c_w.l(libinit2.o)
+    0x08000242   0x08000242   0x00000000   Code   RO        17411    .ARM.Collect$$libinit$$0000000C  c_w.l(libinit2.o)
+    0x08000242   0x08000242   0x00000000   Code   RO        17413    .ARM.Collect$$libinit$$0000000E  c_w.l(libinit2.o)
+    0x08000242   0x08000242   0x00000000   Code   RO        17416    .ARM.Collect$$libinit$$00000011  c_w.l(libinit2.o)
+    0x08000242   0x08000242   0x00000000   Code   RO        17418    .ARM.Collect$$libinit$$00000013  c_w.l(libinit2.o)
+    0x08000242   0x08000242   0x00000000   Code   RO        17420    .ARM.Collect$$libinit$$00000015  c_w.l(libinit2.o)
+    0x08000242   0x08000242   0x00000000   Code   RO        17422    .ARM.Collect$$libinit$$00000017  c_w.l(libinit2.o)
+    0x08000242   0x08000242   0x00000000   Code   RO        17424    .ARM.Collect$$libinit$$00000019  c_w.l(libinit2.o)
+    0x08000242   0x08000242   0x00000000   Code   RO        17426    .ARM.Collect$$libinit$$0000001B  c_w.l(libinit2.o)
+    0x08000242   0x08000242   0x00000000   Code   RO        17428    .ARM.Collect$$libinit$$0000001D  c_w.l(libinit2.o)
+    0x08000242   0x08000242   0x00000000   Code   RO        17430    .ARM.Collect$$libinit$$0000001F  c_w.l(libinit2.o)
+    0x08000242   0x08000242   0x00000000   Code   RO        17432    .ARM.Collect$$libinit$$00000021  c_w.l(libinit2.o)
+    0x08000242   0x08000242   0x00000000   Code   RO        17434    .ARM.Collect$$libinit$$00000023  c_w.l(libinit2.o)
+    0x08000242   0x08000242   0x00000000   Code   RO        17436    .ARM.Collect$$libinit$$00000025  c_w.l(libinit2.o)
+    0x08000242   0x08000242   0x00000000   Code   RO        17440    .ARM.Collect$$libinit$$0000002C  c_w.l(libinit2.o)
+    0x08000242   0x08000242   0x00000000   Code   RO        17442    .ARM.Collect$$libinit$$0000002E  c_w.l(libinit2.o)
+    0x08000242   0x08000242   0x00000000   Code   RO        17444    .ARM.Collect$$libinit$$00000030  c_w.l(libinit2.o)
+    0x08000242   0x08000242   0x00000000   Code   RO        17446    .ARM.Collect$$libinit$$00000032  c_w.l(libinit2.o)
+    0x08000242   0x08000242   0x00000002   Code   RO        17447    .ARM.Collect$$libinit$$00000033  c_w.l(libinit2.o)
+    0x08000244   0x08000244   0x00000002   Code   RO        17633    .ARM.Collect$$libshutdown$$00000000  c_w.l(libshutdown.o)
+    0x08000246   0x08000246   0x00000000   Code   RO        17591    .ARM.Collect$$libshutdown$$00000002  c_w.l(libshutdown2.o)
+    0x08000246   0x08000246   0x00000000   Code   RO        17593    .ARM.Collect$$libshutdown$$00000004  c_w.l(libshutdown2.o)
+    0x08000246   0x08000246   0x00000000   Code   RO        17596    .ARM.Collect$$libshutdown$$00000007  c_w.l(libshutdown2.o)
+    0x08000246   0x08000246   0x00000000   Code   RO        17599    .ARM.Collect$$libshutdown$$0000000A  c_w.l(libshutdown2.o)
+    0x08000246   0x08000246   0x00000000   Code   RO        17601    .ARM.Collect$$libshutdown$$0000000C  c_w.l(libshutdown2.o)
+    0x08000246   0x08000246   0x00000000   Code   RO        17604    .ARM.Collect$$libshutdown$$0000000F  c_w.l(libshutdown2.o)
+    0x08000246   0x08000246   0x00000002   Code   RO        17605    .ARM.Collect$$libshutdown$$00000010  c_w.l(libshutdown2.o)
+    0x08000248   0x08000248   0x00000000   Code   RO        17369    .ARM.Collect$$rtentry$$00000000  c_w.l(__rtentry.o)
+    0x08000248   0x08000248   0x00000000   Code   RO        17507    .ARM.Collect$$rtentry$$00000002  c_w.l(__rtentry2.o)
+    0x08000248   0x08000248   0x00000006   Code   RO        17519    .ARM.Collect$$rtentry$$00000004  c_w.l(__rtentry4.o)
+    0x0800024e   0x0800024e   0x00000000   Code   RO        17509    .ARM.Collect$$rtentry$$00000009  c_w.l(__rtentry2.o)
+    0x0800024e   0x0800024e   0x00000004   Code   RO        17510    .ARM.Collect$$rtentry$$0000000A  c_w.l(__rtentry2.o)
+    0x08000252   0x08000252   0x00000000   Code   RO        17512    .ARM.Collect$$rtentry$$0000000C  c_w.l(__rtentry2.o)
+    0x08000252   0x08000252   0x00000008   Code   RO        17513    .ARM.Collect$$rtentry$$0000000D  c_w.l(__rtentry2.o)
+    0x0800025a   0x0800025a   0x00000002   Code   RO        17578    .ARM.Collect$$rtexit$$00000000  c_w.l(rtexit.o)
+    0x0800025c   0x0800025c   0x00000000   Code   RO        17609    .ARM.Collect$$rtexit$$00000002  c_w.l(rtexit2.o)
+    0x0800025c   0x0800025c   0x00000004   Code   RO        17610    .ARM.Collect$$rtexit$$00000003  c_w.l(rtexit2.o)
+    0x08000260   0x08000260   0x00000006   Code   RO        17611    .ARM.Collect$$rtexit$$00000004  c_w.l(rtexit2.o)
     0x08000266   0x08000266   0x00000002   PAD
     0x08000268   0x08000268   0x000000be   Code   RO         7285    .emb_text           port.o
     0x08000326   0x08000326   0x00000002   PAD
     0x08000328   0x08000328   0x00000040   Code   RO            4    .text               startup_stm32f407xx.o
-    0x08000368   0x08000368   0x000000ee   Code   RO        17155    .text               c_w.l(lludivv7m.o)
-    0x08000456   0x08000456   0x0000003e   Code   RO        17163    .text               c_w.l(strlen.o)
-    0x08000494   0x08000494   0x0000008a   Code   RO        17165    .text               c_w.l(rt_memcpy_v6.o)
-    0x0800051e   0x0800051e   0x00000064   Code   RO        17167    .text               c_w.l(rt_memcpy_w.o)
-    0x08000582   0x08000582   0x00000010   Code   RO        17171    .text               c_w.l(aeabi_memset.o)
-    0x08000592   0x08000592   0x00000044   Code   RO        17173    .text               c_w.l(rt_memclr.o)
-    0x080005d6   0x080005d6   0x0000004e   Code   RO        17175    .text               c_w.l(rt_memclr_w.o)
-    0x08000624   0x08000624   0x00000006   Code   RO        17177    .text               c_w.l(heapauxi.o)
-    0x0800062a   0x0800062a   0x00000016   Code   RO        17417    .text               c_w.l(_rserrno.o)
-    0x08000640   0x08000640   0x00000008   Code   RO        17521    .text               c_w.l(libspace.o)
-    0x08000648   0x08000648   0x00000008   Code   RO        17544    .text               c_w.l(rt_errno_addr_intlibspace.o)
-    0x08000650   0x08000650   0x00000002   Code   RO        17565    .text               c_w.l(use_no_semi.o)
-    0x08000652   0x08000652   0x00000000   Code   RO        17567    .text               c_w.l(indicate_semi.o)
-    0x08000652   0x08000652   0x0000004a   Code   RO        17568    .text               c_w.l(sys_stackheap_outer.o)
-    0x0800069c   0x0800069c   0x00000012   Code   RO        17574    .text               c_w.l(exit.o)
+    0x08000368   0x08000368   0x000000ee   Code   RO        17137    .text               c_w.l(lludivv7m.o)
+    0x08000456   0x08000456   0x0000003e   Code   RO        17145    .text               c_w.l(strlen.o)
+    0x08000494   0x08000494   0x0000008a   Code   RO        17147    .text               c_w.l(rt_memcpy_v6.o)
+    0x0800051e   0x0800051e   0x00000064   Code   RO        17149    .text               c_w.l(rt_memcpy_w.o)
+    0x08000582   0x08000582   0x00000010   Code   RO        17153    .text               c_w.l(aeabi_memset.o)
+    0x08000592   0x08000592   0x00000044   Code   RO        17155    .text               c_w.l(rt_memclr.o)
+    0x080005d6   0x080005d6   0x0000004e   Code   RO        17157    .text               c_w.l(rt_memclr_w.o)
+    0x08000624   0x08000624   0x00000006   Code   RO        17159    .text               c_w.l(heapauxi.o)
+    0x0800062a   0x0800062a   0x00000016   Code   RO        17399    .text               c_w.l(_rserrno.o)
+    0x08000640   0x08000640   0x00000008   Code   RO        17503    .text               c_w.l(libspace.o)
+    0x08000648   0x08000648   0x00000008   Code   RO        17526    .text               c_w.l(rt_errno_addr_intlibspace.o)
+    0x08000650   0x08000650   0x00000002   Code   RO        17547    .text               c_w.l(use_no_semi.o)
+    0x08000652   0x08000652   0x00000000   Code   RO        17549    .text               c_w.l(indicate_semi.o)
+    0x08000652   0x08000652   0x0000004a   Code   RO        17550    .text               c_w.l(sys_stackheap_outer.o)
+    0x0800069c   0x0800069c   0x00000012   Code   RO        17556    .text               c_w.l(exit.o)
     0x080006ae   0x080006ae   0x00000002   PAD
-    0x080006b0   0x080006b0   0x0000000c   Code   RO        17594    .text               c_w.l(sys_exit.o)
-    0x080006bc   0x080006bc   0x00000004   Code   RO        10549    i.AHRS_asinf        ahrs_middleware.o
-    0x080006c0   0x080006c0   0x00000004   Code   RO        10550    i.AHRS_atan2f       ahrs_middleware.o
-    0x080006c4   0x080006c4   0x00000004   Code   RO        10551    i.AHRS_cosf         ahrs_middleware.o
-    0x080006c8   0x080006c8   0x0000001a   Code   RO        17004    i.AHRS_fabs         AHRS.lib(ahrs.o)
+    0x080006b0   0x080006b0   0x0000000c   Code   RO        17576    .text               c_w.l(sys_exit.o)
+    0x080006bc   0x080006bc   0x00000004   Code   RO        10531    i.AHRS_asinf        ahrs_middleware.o
+    0x080006c0   0x080006c0   0x00000004   Code   RO        10532    i.AHRS_atan2f       ahrs_middleware.o
+    0x080006c4   0x080006c4   0x00000004   Code   RO        10533    i.AHRS_cosf         ahrs_middleware.o
+    0x080006c8   0x080006c8   0x0000001a   Code   RO        16986    i.AHRS_fabs         AHRS.lib(ahrs.o)
     0x080006e2   0x080006e2   0x00000002   PAD
-    0x080006e4   0x080006e4   0x00000014   Code   RO        10552    i.AHRS_get_height   ahrs_middleware.o
-    0x080006f8   0x080006f8   0x0000000e   Code   RO        10553    i.AHRS_get_latitude  ahrs_middleware.o
+    0x080006e4   0x080006e4   0x00000014   Code   RO        10534    i.AHRS_get_height   ahrs_middleware.o
+    0x080006f8   0x080006f8   0x0000000e   Code   RO        10535    i.AHRS_get_latitude  ahrs_middleware.o
     0x08000706   0x08000706   0x00000002   PAD
-    0x08000708   0x08000708   0x0000029c   Code   RO        17005    i.AHRS_init         AHRS.lib(ahrs.o)
-    0x080009a4   0x080009a4   0x00000014   Code   RO        10554    i.AHRS_invSqrt      ahrs_middleware.o
-    0x080009b8   0x080009b8   0x00000004   Code   RO        10555    i.AHRS_sinf         ahrs_middleware.o
-    0x080009bc   0x080009bc   0x0000013a   Code   RO        17006    i.AHRS_update       AHRS.lib(ahrs.o)
+    0x08000708   0x08000708   0x0000029c   Code   RO        16987    i.AHRS_init         AHRS.lib(ahrs.o)
+    0x080009a4   0x080009a4   0x00000014   Code   RO        10536    i.AHRS_invSqrt      ahrs_middleware.o
+    0x080009b8   0x080009b8   0x00000004   Code   RO        10537    i.AHRS_sinf         ahrs_middleware.o
+    0x080009bc   0x080009bc   0x0000013a   Code   RO        16988    i.AHRS_update       AHRS.lib(ahrs.o)
     0x08000af6   0x08000af6   0x00000002   PAD
     0x08000af8   0x08000af8   0x000002f4   Code   RO         8136    i.Auto_Load_ctrl    load_task.o
     0x08000dec   0x08000dec   0x000001fc   Code   RO         8137    i.Auto_Load_with_Filling  load_task.o
-    0x08000fe8   0x08000fe8   0x000000d0   Code   RO         8731    i.Auto_Recog_Mode   dail_task.o
-    0x080010b8   0x080010b8   0x00000010   Code   RO         9917    i.BMI088_ACCEL_NS_H  bmi088middleware.o
-    0x080010c8   0x080010c8   0x00000010   Code   RO         9918    i.BMI088_ACCEL_NS_L  bmi088middleware.o
-    0x080010d8   0x080010d8   0x00000002   Code   RO         9919    i.BMI088_GPIO_init  bmi088middleware.o
+    0x08000fe8   0x08000fe8   0x000000d0   Code   RO         8713    i.Auto_Recog_Mode   dail_task.o
+    0x080010b8   0x080010b8   0x00000010   Code   RO         9899    i.BMI088_ACCEL_NS_H  bmi088middleware.o
+    0x080010c8   0x080010c8   0x00000010   Code   RO         9900    i.BMI088_ACCEL_NS_L  bmi088middleware.o
+    0x080010d8   0x080010d8   0x00000002   Code   RO         9901    i.BMI088_GPIO_init  bmi088middleware.o
     0x080010da   0x080010da   0x00000002   PAD
-    0x080010dc   0x080010dc   0x00000010   Code   RO         9920    i.BMI088_GYRO_NS_H  bmi088middleware.o
-    0x080010ec   0x080010ec   0x00000010   Code   RO         9921    i.BMI088_GYRO_NS_L  bmi088middleware.o
-    0x080010fc   0x080010fc   0x00000088   Code   RO         9781    i.BMI088_accel_read_over  bmi088driver.o
-    0x08001184   0x08001184   0x00000002   Code   RO         9922    i.BMI088_com_init   bmi088middleware.o
-    0x08001186   0x08001186   0x00000004   Code   RO         9923    i.BMI088_delay_ms   bmi088middleware.o
-    0x0800118a   0x0800118a   0x00000004   Code   RO         9924    i.BMI088_delay_us   bmi088middleware.o
+    0x080010dc   0x080010dc   0x00000010   Code   RO         9902    i.BMI088_GYRO_NS_H  bmi088middleware.o
+    0x080010ec   0x080010ec   0x00000010   Code   RO         9903    i.BMI088_GYRO_NS_L  bmi088middleware.o
+    0x080010fc   0x080010fc   0x00000088   Code   RO         9763    i.BMI088_accel_read_over  bmi088driver.o
+    0x08001184   0x08001184   0x00000002   Code   RO         9904    i.BMI088_com_init   bmi088middleware.o
+    0x08001186   0x08001186   0x00000004   Code   RO         9905    i.BMI088_delay_ms   bmi088middleware.o
+    0x0800118a   0x0800118a   0x00000004   Code   RO         9906    i.BMI088_delay_us   bmi088middleware.o
     0x0800118e   0x0800118e   0x00000002   PAD
-    0x08001190   0x08001190   0x00000060   Code   RO         9782    i.BMI088_gyro_read_over  bmi088driver.o
-    0x080011f0   0x080011f0   0x0000002e   Code   RO         9783    i.BMI088_init       bmi088driver.o
+    0x08001190   0x08001190   0x00000060   Code   RO         9764    i.BMI088_gyro_read_over  bmi088driver.o
+    0x080011f0   0x080011f0   0x0000002e   Code   RO         9765    i.BMI088_init       bmi088driver.o
     0x0800121e   0x0800121e   0x00000002   PAD
-    0x08001220   0x08001220   0x0000015c   Code   RO         9784    i.BMI088_read       bmi088driver.o
-    0x0800137c   0x0800137c   0x00000024   Code   RO         9787    i.BMI088_read_muli_reg  bmi088driver.o
-    0x080013a0   0x080013a0   0x00000016   Code   RO         9788    i.BMI088_read_single_reg  bmi088driver.o
+    0x08001220   0x08001220   0x0000015c   Code   RO         9766    i.BMI088_read       bmi088driver.o
+    0x0800137c   0x0800137c   0x00000024   Code   RO         9769    i.BMI088_read_muli_reg  bmi088driver.o
+    0x080013a0   0x080013a0   0x00000016   Code   RO         9770    i.BMI088_read_single_reg  bmi088driver.o
     0x080013b6   0x080013b6   0x00000002   PAD
-    0x080013b8   0x080013b8   0x00000020   Code   RO         9925    i.BMI088_read_write_byte  bmi088middleware.o
-    0x080013d8   0x080013d8   0x00000030   Code   RO         9789    i.BMI088_temperature_read_over  bmi088driver.o
-    0x08001408   0x08001408   0x00000012   Code   RO         9790    i.BMI088_write_single_reg  bmi088driver.o
+    0x080013b8   0x080013b8   0x00000020   Code   RO         9907    i.BMI088_read_write_byte  bmi088middleware.o
+    0x080013d8   0x080013d8   0x00000030   Code   RO         9771    i.BMI088_temperature_read_over  bmi088driver.o
+    0x08001408   0x08001408   0x00000012   Code   RO         9772    i.BMI088_write_single_reg  bmi088driver.o
     0x0800141a   0x0800141a   0x00000002   Code   RO         1254    i.BusFault_Handler  stm32f4xx_it.o
     0x0800141c   0x0800141c   0x0000000c   Code   RO         1255    i.CAN1_RX0_IRQHandler  stm32f4xx_it.o
     0x08001428   0x08001428   0x0000000c   Code   RO         1256    i.CAN1_TX_IRQHandler  stm32f4xx_it.o
@@ -7815,13 +7805,13 @@ Memory Map of the image
     0x08001494   0x08001494   0x0000000a   Code   RO         1104    i.CDC_TransmitCplt_FS  usbd_cdc_if.o
     0x0800149e   0x0800149e   0x00000002   PAD
     0x080014a0   0x080014a0   0x0000002c   Code   RO         1105    i.CDC_Transmit_FS   usbd_cdc_if.o
-    0x080014cc   0x080014cc   0x00000020   Code   RO         9443    i.CRC08_Calculate   crcs.o
-    0x080014ec   0x080014ec   0x0000002c   Code   RO         9444    i.CRC08_Verify      crcs.o
-    0x08001518   0x08001518   0x0000002c   Code   RO         9446    i.CRC16_Calculate   crcs.o
-    0x08001544   0x08001544   0x00000038   Code   RO         9447    i.CRC16_Verify      crcs.o
+    0x080014cc   0x080014cc   0x00000020   Code   RO         9425    i.CRC08_Calculate   crcs.o
+    0x080014ec   0x080014ec   0x0000002c   Code   RO         9426    i.CRC08_Verify      crcs.o
+    0x08001518   0x08001518   0x0000002c   Code   RO         9428    i.CRC16_Calculate   crcs.o
+    0x08001544   0x08001544   0x00000038   Code   RO         9429    i.CRC16_Verify      crcs.o
     0x0800157c   0x0800157c   0x00000150   Code   RO         8138    i.Calculate_Load_Motor_Current_with_Target_Angle  load_task.o
-    0x080016cc   0x080016cc   0x0000005c   Code   RO         8979    i.Can_Filter_Init   bsp_can.o
-    0x08001728   0x08001728   0x00000048   Code   RO         8732    i.DAIL_Task         dail_task.o
+    0x080016cc   0x080016cc   0x0000005c   Code   RO         8961    i.Can_Filter_Init   bsp_can.o
+    0x08001728   0x08001728   0x00000048   Code   RO         8714    i.DAIL_Task         dail_task.o
     0x08001770   0x08001770   0x0000000c   Code   RO         1258    i.DMA1_Stream1_IRQHandler  stm32f4xx_it.o
     0x0800177c   0x0800177c   0x0000000c   Code   RO         1259    i.DMA2_Stream1_IRQHandler  stm32f4xx_it.o
     0x08001788   0x08001788   0x00000004   Code   RO         1260    i.DMA2_Stream2_IRQHandler  stm32f4xx_it.o
@@ -7842,7 +7832,7 @@ Memory Map of the image
     0x08001de4   0x08001de4   0x00000006   Code   RO         1269    i.EXTI9_5_IRQHandler  stm32f4xx_it.o
     0x08001dea   0x08001dea   0x00000004   Code   RO           13    i.Error_Handler     main.o
     0x08001dee   0x08001dee   0x00000002   PAD
-    0x08001df0   0x08001df0   0x00000014   Code   RO         8513    i.Fire              shoot_task.o
+    0x08001df0   0x08001df0   0x00000014   Code   RO         8510    i.Fire              shoot_task.o
     0x08001e04   0x08001e04   0x00000038   Code   RO         1009    i.Get_SerialNum     usbd_desc.o
     0x08001e3c   0x08001e3c   0x00000024   Code   RO         4304    i.HAL_CAN_ActivateNotification  stm32f4xx_hal_can.o
     0x08001e60   0x08001e60   0x000000e2   Code   RO         4305    i.HAL_CAN_AddTxMessage  stm32f4xx_hal_can.o
@@ -7856,7 +7846,7 @@ Memory Map of the image
     0x080024b8   0x080024b8   0x00000110   Code   RO          430    i.HAL_CAN_MspInit   can.o
     0x080025c8   0x080025c8   0x00000002   Code   RO         4324    i.HAL_CAN_RxFifo0FullCallback  stm32f4xx_hal_can.o
     0x080025ca   0x080025ca   0x00000002   PAD
-    0x080025cc   0x080025cc   0x000001a8   Code   RO         8980    i.HAL_CAN_RxFifo0MsgPendingCallback  bsp_can.o
+    0x080025cc   0x080025cc   0x000001a8   Code   RO         8962    i.HAL_CAN_RxFifo0MsgPendingCallback  bsp_can.o
     0x08002774   0x08002774   0x00000002   Code   RO         4326    i.HAL_CAN_RxFifo1FullCallback  stm32f4xx_hal_can.o
     0x08002776   0x08002776   0x00000002   Code   RO         4327    i.HAL_CAN_RxFifo1MsgPendingCallback  stm32f4xx_hal_can.o
     0x08002778   0x08002778   0x00000002   Code   RO         4328    i.HAL_CAN_SleepCallback  stm32f4xx_hal_can.o
@@ -8001,40 +7991,40 @@ Memory Map of the image
     0x080068c0   0x080068c0   0x00000038   Code   RO          704    i.MX_USART6_UART_Init  usart.o
     0x080068f8   0x080068f8   0x00000054   Code   RO          754    i.MX_USB_DEVICE_Init  usb_device.o
     0x0800694c   0x0800694c   0x0000001c   Code   RO         8145    i.Manual_Load       load_task.o
-    0x08006968   0x08006968   0x00000058   Code   RO         8733    i.Manual_Mode       dail_task.o
+    0x08006968   0x08006968   0x00000058   Code   RO         8715    i.Manual_Mode       dail_task.o
     0x080069c0   0x080069c0   0x00000002   Code   RO         1271    i.MemManage_Handler  stm32f4xx_it.o
     0x080069c2   0x080069c2   0x00000002   Code   RO         1272    i.NMI_Handler       stm32f4xx_it.o
-    0x080069c4   0x080069c4   0x00000050   Code   RO        10436    i.NUC_Data_Unpack   cboard_to_nuc_usbd_communication.o
+    0x080069c4   0x080069c4   0x00000050   Code   RO        10418    i.NUC_Data_Unpack   cboard_to_nuc_usbd_communication.o
     0x08006a14   0x08006a14   0x0000000c   Code   RO         1273    i.OTG_FS_IRQHandler  stm32f4xx_it.o
     0x08006a20   0x08006a20   0x00000048   Code   RO         2547    i.PCD_EP_OutSetupPacket_int  stm32f4xx_hal_pcd.o
     0x08006a68   0x08006a68   0x000000e4   Code   RO         2548    i.PCD_EP_OutXfrComplete_int  stm32f4xx_hal_pcd.o
     0x08006b4c   0x08006b4c   0x0000009c   Code   RO         2549    i.PCD_WriteEmptyTxFifo  stm32f4xx_hal_pcd.o
-    0x08006be8   0x08006be8   0x00000164   Code   RO        10121    i.PID_calc          pid.o
-    0x08006d4c   0x08006d4c   0x0000005c   Code   RO        10123    i.PID_init          pid.o
-    0x08006da8   0x08006da8   0x00000018   Code   RO         9243    i.PWM_init          bsp_imu_pwm.o
-    0x08006dc0   0x08006dc0   0x0000006c   Code   RO         8734    i.Pre_Recog_mode    dail_task.o
+    0x08006be8   0x08006be8   0x00000164   Code   RO        10103    i.PID_calc          pid.o
+    0x08006d4c   0x08006d4c   0x0000005c   Code   RO        10105    i.PID_init          pid.o
+    0x08006da8   0x08006da8   0x00000018   Code   RO         9225    i.PWM_init          bsp_imu_pwm.o
+    0x08006dc0   0x08006dc0   0x0000006c   Code   RO         8716    i.Pre_Recog_mode    dail_task.o
     0x08006e2c   0x08006e2c   0x0000001a   Code   RO         8146    i.Process_Dart_Data  load_task.o
     0x08006e46   0x08006e46   0x00000002   PAD
-    0x08006e48   0x08006e48   0x00000054   Code   RO        10438    i.Process_Transmit_Complete  cboard_to_nuc_usbd_communication.o
-    0x08006e9c   0x08006e9c   0x0000006c   Code   RO         9292    i.RC_Init           bsp_rc.o
-    0x08006f08   0x08006f08   0x0000000c   Code   RO         8735    i.Read_PC6_Input    dail_task.o
+    0x08006e48   0x08006e48   0x00000054   Code   RO        10420    i.Process_Transmit_Complete  cboard_to_nuc_usbd_communication.o
+    0x08006e9c   0x08006e9c   0x0000006c   Code   RO         9274    i.RC_Init           bsp_rc.o
+    0x08006f08   0x08006f08   0x0000000c   Code   RO         8717    i.Read_PC6_Input    dail_task.o
     0x08006f14   0x08006f14   0x000000c0   Code   RO         8091    i.Referee_IRQHandler  referee_usart_task.o
-    0x08006fd4   0x08006fd4   0x00000194   Code   RO        10372    i.Referee_SolveFifoData  referee.o
-    0x08007168   0x08007168   0x000000a4   Code   RO        10373    i.Referee_StructInit  referee.o
-    0x0800720c   0x0800720c   0x000000d0   Code   RO         9366    i.Referee_USART6_Init  bsp_usart.o
-    0x080072dc   0x080072dc   0x00000128   Code   RO        10374    i.Referee_UnpackFifoData  referee.o
-    0x08007404   0x08007404   0x000000d0   Code   RO        10237    i.Remote_Control_UART_IRQHandler  remote_control.o
-    0x080074d4   0x080074d4   0x00000068   Code   RO         8736    i.Route_Init_Function  dail_task.o
-    0x0800753c   0x0800753c   0x0000184c   Code   RO         9332    i.SPI1_DMA_enable   bsp_spi.o
-    0x08008d88   0x08008d88   0x0000010c   Code   RO         9333    i.SPI1_DMA_init     bsp_spi.o
+    0x08006fd4   0x08006fd4   0x00000194   Code   RO        10354    i.Referee_SolveFifoData  referee.o
+    0x08007168   0x08007168   0x000000a4   Code   RO        10355    i.Referee_StructInit  referee.o
+    0x0800720c   0x0800720c   0x000000d0   Code   RO         9348    i.Referee_USART6_Init  bsp_usart.o
+    0x080072dc   0x080072dc   0x00000128   Code   RO        10356    i.Referee_UnpackFifoData  referee.o
+    0x08007404   0x08007404   0x000000d0   Code   RO        10219    i.Remote_Control_UART_IRQHandler  remote_control.o
+    0x080074d4   0x080074d4   0x00000068   Code   RO         8718    i.Route_Init_Function  dail_task.o
+    0x0800753c   0x0800753c   0x0000184c   Code   RO         9314    i.SPI1_DMA_enable   bsp_spi.o
+    0x08008d88   0x08008d88   0x0000010c   Code   RO         9315    i.SPI1_DMA_init     bsp_spi.o
     0x08008e94   0x08008e94   0x0000007c   Code   RO         5141    i.SPI_EndRxTxTransaction  stm32f4xx_hal_spi.o
     0x08008f10   0x08008f10   0x000000c0   Code   RO         5146    i.SPI_WaitFlagStateUntilTimeout  stm32f4xx_hal_spi.o
     0x08008fd0   0x08008fd0   0x0000000a   Code   RO         7527    i.SWAPBYTE          usbd_ctlreq.o
     0x08008fda   0x08008fda   0x00000002   PAD
-    0x08008fdc   0x08008fdc   0x00000050   Code   RO         8737    i.Scan_Mode         dail_task.o
-    0x0800902c   0x0800902c   0x0000002c   Code   RO        10439    i.Send_To_NUC       cboard_to_nuc_usbd_communication.o
-    0x08009058   0x08009058   0x00000010   Code   RO         8514    i.Set_Filling_Device_PWM  shoot_task.o
-    0x08009068   0x08009068   0x00000024   Code   RO         8515    i.Shoot_Task        shoot_task.o
+    0x08008fdc   0x08008fdc   0x00000050   Code   RO         8719    i.Scan_Mode         dail_task.o
+    0x0800902c   0x0800902c   0x0000002c   Code   RO        10421    i.Send_To_NUC       cboard_to_nuc_usbd_communication.o
+    0x08009058   0x08009058   0x00000010   Code   RO         8511    i.Set_Filling_Device_PWM  shoot_task.o
+    0x08009068   0x08009068   0x00000024   Code   RO         8512    i.Shoot_Task        shoot_task.o
     0x0800908c   0x0800908c   0x0000002c   Code   RO         7286    i.SysTick_Handler   port.o
     0x080090b8   0x080090b8   0x00000094   Code   RO           15    i.SystemClock_Config  main.o
     0x0800914c   0x0800914c   0x00000010   Code   RO         5788    i.SystemInit        system_stm32f4xx.o
@@ -8054,16 +8044,16 @@ Memory Map of the image
     0x08009450   0x08009450   0x00000022   Code   RO         1641    i.TIM_TI1_ConfigInputStage  stm32f4xx_hal_tim.o
     0x08009472   0x08009472   0x00000024   Code   RO         1643    i.TIM_TI2_ConfigInputStage  stm32f4xx_hal_tim.o
     0x08009496   0x08009496   0x00000002   PAD
-    0x08009498   0x08009498   0x00000014   Code   RO         8516    i.Tension           shoot_task.o
-    0x080094ac   0x080094ac   0x00000084   Code   RO         8738    i.Track_Mode        dail_task.o
-    0x08009530   0x08009530   0x00000074   Code   RO         8739    i.Trigger_Decision_Function  dail_task.o
-    0x080095a4   0x080095a4   0x00000014   Code   RO         8517    i.Trigger_Fire      shoot_task.o
-    0x080095b8   0x080095b8   0x00000014   Code   RO         8518    i.Trigger_Glide     shoot_task.o
-    0x080095cc   0x080095cc   0x00000094   Code   RO         8740    i.Trigger_Length_Auto_Revise  dail_task.o
-    0x08009660   0x08009660   0x00000058   Code   RO         8741    i.Trigger_Length_manual_Revise  dail_task.o
-    0x080096b8   0x080096b8   0x0000006c   Code   RO         8742    i.Trigger_Motor_Calculate  dail_task.o
-    0x08009724   0x08009724   0x00000048   Code   RO         8743    i.Trigger_Motor_Init  dail_task.o
-    0x0800976c   0x0800976c   0x00000014   Code   RO         8519    i.Trigger_Reset     shoot_task.o
+    0x08009498   0x08009498   0x00000014   Code   RO         8513    i.Tension           shoot_task.o
+    0x080094ac   0x080094ac   0x00000080   Code   RO         8720    i.Track_Mode        dail_task.o
+    0x0800952c   0x0800952c   0x00000074   Code   RO         8721    i.Trigger_Decision_Function  dail_task.o
+    0x080095a0   0x080095a0   0x00000014   Code   RO         8514    i.Trigger_Fire      shoot_task.o
+    0x080095b4   0x080095b4   0x00000014   Code   RO         8515    i.Trigger_Glide     shoot_task.o
+    0x080095c8   0x080095c8   0x00000094   Code   RO         8722    i.Trigger_Length_Auto_Revise  dail_task.o
+    0x0800965c   0x0800965c   0x00000058   Code   RO         8723    i.Trigger_Length_manual_Revise  dail_task.o
+    0x080096b4   0x080096b4   0x00000070   Code   RO         8724    i.Trigger_Motor_Calculate  dail_task.o
+    0x08009724   0x08009724   0x00000048   Code   RO         8725    i.Trigger_Motor_Init  dail_task.o
+    0x0800976c   0x0800976c   0x00000014   Code   RO         8516    i.Trigger_Reset     shoot_task.o
     0x08009780   0x08009780   0x0000000e   Code   RO         5457    i.UART_DMAAbortOnError  stm32f4xx_hal_uart.o
     0x0800978e   0x0800978e   0x0000004e   Code   RO         5467    i.UART_EndRxTransfer  stm32f4xx_hal_uart.o
     0x080097dc   0x080097dc   0x0000001a   Code   RO         5468    i.UART_EndTransmit_IT  stm32f4xx_hal_uart.o
@@ -8119,7 +8109,7 @@ Memory Map of the image
     0x0800a43e   0x0800a43e   0x00000050   Code   RO         7534    i.USBD_GetString    usbd_ctlreq.o
     0x0800a48e   0x0800a48e   0x00000024   Code   RO          815    i.USBD_Get_USB_Status  usbd_conf.o
     0x0800a4b2   0x0800a4b2   0x00000002   PAD
-    0x0800a4b4   0x0800a4b4   0x00000030   Code   RO        10440    i.USBD_IRQHandler   cboard_to_nuc_usbd_communication.o
+    0x0800a4b4   0x0800a4b4   0x00000030   Code   RO        10422    i.USBD_IRQHandler   cboard_to_nuc_usbd_communication.o
     0x0800a4e4   0x0800a4e4   0x00000028   Code   RO         7371    i.USBD_Init         usbd_core.o
     0x0800a50c   0x0800a50c   0x00000012   Code   RO          816    i.USBD_LL_ClearStallEP  usbd_conf.o
     0x0800a51e   0x0800a51e   0x00000012   Code   RO          817    i.USBD_LL_CloseEP   usbd_conf.o
@@ -8192,56 +8182,56 @@ Memory Map of the image
     0x0800b968   0x0800b968   0x00000034   Code   RO         8147    i.Update_Dart_Config  load_task.o
     0x0800b99c   0x0800b99c   0x00000002   Code   RO         1281    i.UsageFault_Handler  stm32f4xx_it.o
     0x0800b99e   0x0800b99e   0x00000002   PAD
-    0x0800b9a0   0x0800b9a0   0x0000007c   Code   RO         8744    i.Yaw_Decision_Function  dail_task.o
-    0x0800ba1c   0x0800ba1c   0x00000050   Code   RO         8745    i.Yaw_Motor_Init    dail_task.o
-    0x0800ba6c   0x0800ba6c   0x00000026   Code   RO        17497    i.__ARM_fpclassifyf  m_wm.l(fpclassifyf.o)
+    0x0800b9a0   0x0800b9a0   0x0000007c   Code   RO         8726    i.Yaw_Decision_Function  dail_task.o
+    0x0800ba1c   0x0800ba1c   0x00000050   Code   RO         8727    i.Yaw_Motor_Init    dail_task.o
+    0x0800ba6c   0x0800ba6c   0x00000026   Code   RO        17479    i.__ARM_fpclassifyf  m_wm.l(fpclassifyf.o)
     0x0800ba92   0x0800ba92   0x00000020   Code   RO         3913    i.__NVIC_SetPriority  stm32f4xx_hal_cortex.o
     0x0800bab2   0x0800bab2   0x00000002   PAD
-    0x0800bab4   0x0800bab4   0x0000012c   Code   RO        17237    i.__hardfp_asinf    m_wm.l(asinf.o)
-    0x0800bbe0   0x0800bbe0   0x00000250   Code   RO        17249    i.__hardfp_atan2f   m_wm.l(atan2f.o)
-    0x0800be30   0x0800be30   0x0000003a   Code   RO        17349    i.__hardfp_sqrtf    m_wm.l(sqrtf.o)
-    0x0800be6a   0x0800be6a   0x00000006   Code   RO        17500    i.__mathlib_flt_infnan  m_wm.l(funder.o)
-    0x0800be70   0x0800be70   0x00000006   Code   RO        17501    i.__mathlib_flt_infnan2  m_wm.l(funder.o)
+    0x0800bab4   0x0800bab4   0x0000012c   Code   RO        17219    i.__hardfp_asinf    m_wm.l(asinf.o)
+    0x0800bbe0   0x0800bbe0   0x00000250   Code   RO        17231    i.__hardfp_atan2f   m_wm.l(atan2f.o)
+    0x0800be30   0x0800be30   0x0000003a   Code   RO        17331    i.__hardfp_sqrtf    m_wm.l(sqrtf.o)
+    0x0800be6a   0x0800be6a   0x00000006   Code   RO        17482    i.__mathlib_flt_infnan  m_wm.l(funder.o)
+    0x0800be70   0x0800be70   0x00000006   Code   RO        17483    i.__mathlib_flt_infnan2  m_wm.l(funder.o)
     0x0800be76   0x0800be76   0x00000002   PAD
-    0x0800be78   0x0800be78   0x00000010   Code   RO        17502    i.__mathlib_flt_invalid  m_wm.l(funder.o)
-    0x0800be88   0x0800be88   0x00000010   Code   RO        17505    i.__mathlib_flt_underflow  m_wm.l(funder.o)
-    0x0800be98   0x0800be98   0x000001d0   Code   RO        17007    i.accel_comple_filter  AHRS.lib(ahrs.o)
-    0x0800c068   0x0800c068   0x0000018c   Code   RO        17008    i.accel_update_kp_ki  AHRS.lib(ahrs.o)
-    0x0800c1f4   0x0800c1f4   0x0000016c   Code   RO        17009    i.angle_to_quat     AHRS.lib(ahrs.o)
-    0x0800c360   0x0800c360   0x00000088   Code   RO        12349    i.arm_cos_f32       fastmathfunctions.o
-    0x0800c3e8   0x0800c3e8   0x00000084   Code   RO        12356    i.arm_sin_f32       fastmathfunctions.o
-    0x0800c46c   0x0800c46c   0x0000011c   Code   RO         9791    i.bmi088_accel_init  bmi088driver.o
-    0x0800c588   0x0800c588   0x000002b0   Code   RO         9792    i.bmi088_accel_self_test  bmi088driver.o
-    0x0800c838   0x0800c838   0x000000dc   Code   RO         9793    i.bmi088_gyro_init  bmi088driver.o
-    0x0800c914   0x0800c914   0x000000ca   Code   RO         9794    i.bmi088_gyro_self_test  bmi088driver.o
+    0x0800be78   0x0800be78   0x00000010   Code   RO        17484    i.__mathlib_flt_invalid  m_wm.l(funder.o)
+    0x0800be88   0x0800be88   0x00000010   Code   RO        17487    i.__mathlib_flt_underflow  m_wm.l(funder.o)
+    0x0800be98   0x0800be98   0x000001d0   Code   RO        16989    i.accel_comple_filter  AHRS.lib(ahrs.o)
+    0x0800c068   0x0800c068   0x0000018c   Code   RO        16990    i.accel_update_kp_ki  AHRS.lib(ahrs.o)
+    0x0800c1f4   0x0800c1f4   0x0000016c   Code   RO        16991    i.angle_to_quat     AHRS.lib(ahrs.o)
+    0x0800c360   0x0800c360   0x00000088   Code   RO        12331    i.arm_cos_f32       fastmathfunctions.o
+    0x0800c3e8   0x0800c3e8   0x00000084   Code   RO        12338    i.arm_sin_f32       fastmathfunctions.o
+    0x0800c46c   0x0800c46c   0x0000011c   Code   RO         9773    i.bmi088_accel_init  bmi088driver.o
+    0x0800c588   0x0800c588   0x000002b0   Code   RO         9774    i.bmi088_accel_self_test  bmi088driver.o
+    0x0800c838   0x0800c838   0x000000dc   Code   RO         9775    i.bmi088_gyro_init  bmi088driver.o
+    0x0800c914   0x0800c914   0x000000ca   Code   RO         9776    i.bmi088_gyro_self_test  bmi088driver.o
     0x0800c9de   0x0800c9de   0x00000002   PAD
-    0x0800c9e0   0x0800c9e0   0x00000064   Code   RO         8981    i.calculate_motor3508_total_angle  bsp_can.o
-    0x0800ca44   0x0800ca44   0x00000028   Code   RO         9111    i.delay_init        bsp_delay.o
-    0x0800ca6c   0x0800ca6c   0x00000038   Code   RO         9113    i.delay_us          bsp_delay.o
+    0x0800c9e0   0x0800c9e0   0x00000064   Code   RO         8963    i.calculate_motor3508_total_angle  bsp_can.o
+    0x0800ca44   0x0800ca44   0x00000028   Code   RO         9093    i.delay_init        bsp_delay.o
+    0x0800ca6c   0x0800ca6c   0x00000038   Code   RO         9095    i.delay_us          bsp_delay.o
     0x0800caa4   0x0800caa4   0x0000005c   Code   RO         7793    i.detect_hook       detect_task.o
     0x0800cb00   0x0800cb00   0x00000084   Code   RO         7794    i.detect_init       detect_task.o
     0x0800cb84   0x0800cb84   0x0000010c   Code   RO         7795    i.detect_task       detect_task.o
-    0x0800cc90   0x0800cc90   0x0000002e   Code   RO         9537    i.fifo_s_get        fifo.o
-    0x0800ccbe   0x0800ccbe   0x00000016   Code   RO         9540    i.fifo_s_init       fifo.o
-    0x0800ccd4   0x0800ccd4   0x00000084   Code   RO         9546    i.fifo_s_puts       fifo.o
-    0x0800cd58   0x0800cd58   0x00000004   Code   RO         9548    i.fifo_s_used       fifo.o
-    0x0800cd5c   0x0800cd5c   0x0000001a   Code   RO         8982    i.float_abs         bsp_can.o
-    0x0800cd76   0x0800cd76   0x000000e8   Code   RO        17010    i.get_angle         AHRS.lib(ahrs.o)
+    0x0800cc90   0x0800cc90   0x0000002e   Code   RO         9519    i.fifo_s_get        fifo.o
+    0x0800ccbe   0x0800ccbe   0x00000016   Code   RO         9522    i.fifo_s_init       fifo.o
+    0x0800ccd4   0x0800ccd4   0x00000084   Code   RO         9528    i.fifo_s_puts       fifo.o
+    0x0800cd58   0x0800cd58   0x00000004   Code   RO         9530    i.fifo_s_used       fifo.o
+    0x0800cd5c   0x0800cd5c   0x0000001a   Code   RO         8964    i.float_abs         bsp_can.o
+    0x0800cd76   0x0800cd76   0x000000e8   Code   RO        16992    i.get_angle         AHRS.lib(ahrs.o)
     0x0800ce5e   0x0800ce5e   0x00000002   PAD
     0x0800ce60   0x0800ce60   0x000000dc   Code   RO         7884    i.imu_cali_slove    ins_task.o
     0x0800cf3c   0x0800cf3c   0x00000108   Code   RO         7885    i.imu_cmd_spi_dma   ins_task.o
-    0x0800d044   0x0800d044   0x0000000c   Code   RO         9245    i.imu_pwm_set       bsp_imu_pwm.o
+    0x0800d044   0x0800d044   0x0000000c   Code   RO         9227    i.imu_pwm_set       bsp_imu_pwm.o
     0x0800d050   0x0800d050   0x00000088   Code   RO         7886    i.imu_temp_control  ins_task.o
-    0x0800d0d8   0x0800d0d8   0x00000002   Code   RO        10022    i.ist8310_GPIO_init  ist8310driver_middleware.o
+    0x0800d0d8   0x0800d0d8   0x00000002   Code   RO        10004    i.ist8310_GPIO_init  ist8310driver_middleware.o
     0x0800d0da   0x0800d0da   0x00000002   PAD
-    0x0800d0dc   0x0800d0dc   0x00000024   Code   RO        10024    i.ist8310_IIC_read_single_reg  ist8310driver_middleware.o
-    0x0800d100   0x0800d100   0x00000024   Code   RO        10026    i.ist8310_IIC_write_single_reg  ist8310driver_middleware.o
-    0x0800d124   0x0800d124   0x00000010   Code   RO        10027    i.ist8310_RST_H     ist8310driver_middleware.o
-    0x0800d134   0x0800d134   0x00000010   Code   RO        10028    i.ist8310_RST_L     ist8310driver_middleware.o
-    0x0800d144   0x0800d144   0x00000002   Code   RO        10029    i.ist8310_com_init  ist8310driver_middleware.o
-    0x0800d146   0x0800d146   0x00000004   Code   RO        10030    i.ist8310_delay_ms  ist8310driver_middleware.o
+    0x0800d0dc   0x0800d0dc   0x00000024   Code   RO        10006    i.ist8310_IIC_read_single_reg  ist8310driver_middleware.o
+    0x0800d100   0x0800d100   0x00000024   Code   RO        10008    i.ist8310_IIC_write_single_reg  ist8310driver_middleware.o
+    0x0800d124   0x0800d124   0x00000010   Code   RO        10009    i.ist8310_RST_H     ist8310driver_middleware.o
+    0x0800d134   0x0800d134   0x00000010   Code   RO        10010    i.ist8310_RST_L     ist8310driver_middleware.o
+    0x0800d144   0x0800d144   0x00000002   Code   RO        10011    i.ist8310_com_init  ist8310driver_middleware.o
+    0x0800d146   0x0800d146   0x00000004   Code   RO        10012    i.ist8310_delay_ms  ist8310driver_middleware.o
     0x0800d14a   0x0800d14a   0x00000002   PAD
-    0x0800d14c   0x0800d14c   0x0000007c   Code   RO         9987    i.ist8310_init      ist8310driver.o
+    0x0800d14c   0x0800d14c   0x0000007c   Code   RO         9969    i.ist8310_init      ist8310driver.o
     0x0800d1c8   0x0800d1c8   0x000000bc   Code   RO           16    i.main              main.o
     0x0800d284   0x0800d284   0x0000000c   Code   RO         6851    i.makeFreeRtosPriority  cmsis_os.o
     0x0800d290   0x0800d290   0x00000010   Code   RO         6853    i.osDelay           cmsis_os.o
@@ -8282,18 +8272,18 @@ Memory Map of the image
     0x0800dbca   0x0800dbca   0x00000002   PAD
     0x0800dbcc   0x0800dbcc   0x000000dc   Code   RO         7232    i.pvPortMalloc      heap_4.o
     0x0800dca8   0x0800dca8   0x00000024   Code   RO         7288    i.pxPortInitialiseStack  port.o
-    0x0800dccc   0x0800dccc   0x00000084   Code   RO        17015    i.quat_normalization  AHRS.lib(ahrs.o)
+    0x0800dccc   0x0800dccc   0x00000084   Code   RO        16997    i.quat_normalization  AHRS.lib(ahrs.o)
     0x0800dd50   0x0800dd50   0x00000018   Code   RO         8092    i.referee_usart_task  referee_usart_task.o
-    0x0800dd68   0x0800dd68   0x00000010   Code   RO        10239    i.remote_control_init  remote_control.o
-    0x0800dd78   0x0800dd78   0x000000b4   Code   RO        10240    i.sbus_to_rc        remote_control.o
-    0x0800de2c   0x0800de2c   0x00000060   Code   RO         8986    i.send_motor_200_CAN1  bsp_can.o
-    0x0800de8c   0x0800de8c   0x00000060   Code   RO         8987    i.send_motor_200_CAN2  bsp_can.o
-    0x0800deec   0x0800deec   0x0000002c   Code   RO         9246    i.servo_init        bsp_imu_pwm.o
-    0x0800df18   0x0800df18   0x0000003e   Code   RO        17351    i.sqrtf             m_wm.l(sqrtf.o)
+    0x0800dd68   0x0800dd68   0x00000010   Code   RO        10221    i.remote_control_init  remote_control.o
+    0x0800dd78   0x0800dd78   0x000000b4   Code   RO        10222    i.sbus_to_rc        remote_control.o
+    0x0800de2c   0x0800de2c   0x00000060   Code   RO         8968    i.send_motor_200_CAN1  bsp_can.o
+    0x0800de8c   0x0800de8c   0x00000060   Code   RO         8969    i.send_motor_200_CAN2  bsp_can.o
+    0x0800deec   0x0800deec   0x0000002c   Code   RO         9228    i.servo_init        bsp_imu_pwm.o
+    0x0800df18   0x0800df18   0x0000003e   Code   RO        17333    i.sqrtf             m_wm.l(sqrtf.o)
     0x0800df56   0x0800df56   0x00000002   PAD
-    0x0800df58   0x0800df58   0x0000001c   Code   RO         8990    i.total_ecd_zero    bsp_can.o
+    0x0800df58   0x0800df58   0x0000001c   Code   RO         8972    i.total_ecd_zero    bsp_can.o
     0x0800df74   0x0800df74   0x00000068   Code   RO         6331    i.ulTaskNotifyTake  tasks.o
-    0x0800dfdc   0x0800dfdc   0x0000007a   Code   RO        17016    i.update_w          AHRS.lib(ahrs.o)
+    0x0800dfdc   0x0800dfdc   0x0000007a   Code   RO        16998    i.update_w          AHRS.lib(ahrs.o)
     0x0800e056   0x0800e056   0x00000026   Code   RO         5926    i.uxListRemove      list.o
     0x0800e07c   0x0800e07c   0x00000014   Code   RO         6334    i.uxTaskGetStackHighWaterMark  tasks.o
     0x0800e090   0x0800e090   0x00000014   Code   RO          347    i.vApplicationGetIdleTaskMemory  freertos.o
@@ -8337,8 +8327,8 @@ Memory Map of the image
     0x0800ee9c   0x0800ee9c   0x000000cc   Code   RO         6375    i.xTaskResumeAll    tasks.o
     0x0800ef68   0x0800ef68   0x00000068   Code   RO         6699    i.xTimerCreateTimerTask  timers.o
     0x0800efd0   0x0800efd0   0x0000006c   Code   RO         6700    i.xTimerGenericCommand  timers.o
-    0x0800f03c   0x0800f03c   0x0000000a   Code   RO        17563    x$fpl$fpinit        fz_wm.l(fpinit.o)
-    0x0800f046   0x0800f046   0x00000000   Code   RO        17480    x$fpl$usenofp       fz_wm.l(usenofp.o)
+    0x0800f03c   0x0800f03c   0x0000000a   Code   RO        17545    x$fpl$fpinit        fz_wm.l(fpinit.o)
+    0x0800f046   0x0800f046   0x00000000   Code   RO        17462    x$fpl$usenofp       fz_wm.l(usenofp.o)
     0x0800f046   0x0800f046   0x00000002   PAD
     0x0800f048   0x0800f048   0x000000a8   Data   RO          350    .constdata          freertos.o
     0x0800f0f0   0x0800f0f0   0x00000008   Data   RO         3627    .constdata          stm32f4xx_hal_dma.o
@@ -8347,16 +8337,16 @@ Memory Map of the image
     0x0800f110   0x0800f110   0x00000048   Data   RO         7799    .constdata          detect_task.o
     0x0800f158   0x0800f158   0x0000000c   Data   RO         7891    .constdata          ins_task.o
     0x0800f164   0x0800f164   0x00000068   Data   RO         8149    .constdata          load_task.o
-    0x0800f1cc   0x0800f1cc   0x00000030   Data   RO         8747    .constdata          dail_task.o
-    0x0800f1fc   0x0800f1fc   0x00000300   Data   RO         9451    .constdata          crcs.o
-    0x0800f4fc   0x0800f4fc   0x00000012   Data   RO         9799    .constdata          bmi088driver.o
-    0x0800f50e   0x0800f50e   0x0000000c   Data   RO         9990    .constdata          ist8310driver.o
+    0x0800f1cc   0x0800f1cc   0x00000030   Data   RO         8729    .constdata          dail_task.o
+    0x0800f1fc   0x0800f1fc   0x00000300   Data   RO         9433    .constdata          crcs.o
+    0x0800f4fc   0x0800f4fc   0x00000012   Data   RO         9781    .constdata          bmi088driver.o
+    0x0800f50e   0x0800f50e   0x0000000c   Data   RO         9972    .constdata          ist8310driver.o
     0x0800f51a   0x0800f51a   0x00000002   PAD
-    0x0800f51c   0x0800f51c   0x00000804   Data   RO        11522    .constdata          commontables.o
-    0x0800fd20   0x0800fd20   0x0000000c   Data   RO        17017    .constdata          AHRS.lib(ahrs.o)
+    0x0800f51c   0x0800f51c   0x00000804   Data   RO        11504    .constdata          commontables.o
+    0x0800fd20   0x0800fd20   0x0000000c   Data   RO        16999    .constdata          AHRS.lib(ahrs.o)
     0x0800fd2c   0x0800fd2c   0x0000004a   Data   RO          351    .conststring        freertos.o
     0x0800fd76   0x0800fd76   0x00000002   PAD
-    0x0800fd78   0x0800fd78   0x00000020   Data   RO        17652    Region$$Table       anon$$obj.o
+    0x0800fd78   0x0800fd78   0x00000020   Data   RO        17634    Region$$Table       anon$$obj.o
 
 
     Execution Region RW_IRAM1 (Exec base: 0x20000000, Load base: 0x0800fd98, Size: 0x0000d3e8, Max: 0x0001c000, ABSOLUTE, COMPRESSED[0x00000134])
@@ -8386,16 +8376,16 @@ Memory Map of the image
     0x20000258   COMPRESSED   0x00000002   Data   RW         8095    .data               referee_usart_task.o
     0x2000025a   COMPRESSED   0x00000002   PAD
     0x2000025c   COMPRESSED   0x00000038   Data   RW         8150    .data               load_task.o
-    0x20000294   COMPRESSED   0x0000001c   Data   RW         8520    .data               shoot_task.o
-    0x200002b0   COMPRESSED   0x00000010   Data   RW         8748    .data               dail_task.o
-    0x200002c0   COMPRESSED   0x0000000c   Data   RW         8992    .data               bsp_can.o
-    0x200002cc   COMPRESSED   0x00000008   Data   RW         9114    .data               bsp_delay.o
-    0x200002d4   COMPRESSED   0x0000002c   Data   RW         9800    .data               bmi088driver.o
-    0x20000300   COMPRESSED   0x00000002   Data   RW        10245    .data               remote_control.o
-    0x20000302   COMPRESSED   0x0000003d   Data   RW        10382    .data               referee.o
-    0x2000033f   COMPRESSED   0x00000004   Data   RW        10446    .data               cboard_to_nuc_usbd_communication.o
+    0x20000294   COMPRESSED   0x0000001c   Data   RW         8517    .data               shoot_task.o
+    0x200002b0   COMPRESSED   0x00000010   Data   RW         8730    .data               dail_task.o
+    0x200002c0   COMPRESSED   0x0000000c   Data   RW         8974    .data               bsp_can.o
+    0x200002cc   COMPRESSED   0x00000008   Data   RW         9096    .data               bsp_delay.o
+    0x200002d4   COMPRESSED   0x0000002c   Data   RW         9782    .data               bmi088driver.o
+    0x20000300   COMPRESSED   0x00000002   Data   RW        10227    .data               remote_control.o
+    0x20000302   COMPRESSED   0x0000003d   Data   RW        10364    .data               referee.o
+    0x2000033f   COMPRESSED   0x00000004   Data   RW        10428    .data               cboard_to_nuc_usbd_communication.o
     0x20000343   COMPRESSED   0x00000001   PAD
-    0x20000344   COMPRESSED   0x00000010   Data   RW        17018    .data               AHRS.lib(ahrs.o)
+    0x20000344   COMPRESSED   0x00000010   Data   RW        17000    .data               AHRS.lib(ahrs.o)
     0x20000354        -       0x000006a8   Zero   RW          349    .bss                freertos.o
     0x200009fc        -       0x00000050   Zero   RW          433    .bss                can.o
     0x20000a4c        -       0x00000054   Zero   RW          547    .bss                i2c.o
@@ -8416,17 +8406,17 @@ Memory Map of the image
     0x20008601        -       0x00000400   Zero   RW         8094    .bss                referee_usart_task.o
     0x20008a01   COMPRESSED   0x00000003   PAD
     0x20008a04        -       0x00000240   Zero   RW         8148    .bss                load_task.o
-    0x20008c44        -       0x00000120   Zero   RW         8746    .bss                dail_task.o
-    0x20008d64        -       0x0000001c   Zero   RW         8991    .bss                bsp_can.o
-    0x20008d80        -       0x00000168   Zero   RW        10098    .bss                motor.o
-    0x20008ee8        -       0x000000b4   Zero   RW        10099    .bss                motor.o
-    0x20008f9c        -       0x000000b4   Zero   RW        10100    .bss                motor.o
-    0x20009050        -       0x0000005e   Zero   RW        10244    .bss                remote_control.o
-    0x200090ae        -       0x00000095   Zero   RW        10375    .bss                referee.o
-    0x20009143        -       0x00000214   Zero   RW        10441    .bss                cboard_to_nuc_usbd_communication.o
+    0x20008c44        -       0x00000120   Zero   RW         8728    .bss                dail_task.o
+    0x20008d64        -       0x0000001c   Zero   RW         8973    .bss                bsp_can.o
+    0x20008d80        -       0x00000168   Zero   RW        10080    .bss                motor.o
+    0x20008ee8        -       0x000000b4   Zero   RW        10081    .bss                motor.o
+    0x20008f9c        -       0x000000b4   Zero   RW        10082    .bss                motor.o
+    0x20009050        -       0x0000005e   Zero   RW        10226    .bss                remote_control.o
+    0x200090ae        -       0x00000095   Zero   RW        10357    .bss                referee.o
+    0x20009143        -       0x00000214   Zero   RW        10423    .bss                cboard_to_nuc_usbd_communication.o
     0x20009357   COMPRESSED   0x00000001   PAD
-    0x20009358        -       0x00000030   Zero   RW        10515    .bss                dart_offset.o
-    0x20009388        -       0x00000060   Zero   RW        17522    .bss                c_w.l(libspace.o)
+    0x20009358        -       0x00000030   Zero   RW        10497    .bss                dart_offset.o
+    0x20009388        -       0x00000060   Zero   RW        17504    .bss                c_w.l(libspace.o)
     0x200093e8        -       0x00002000   Zero   RW            2    HEAP                startup_stm32f407xx.o
     0x2000b3e8        -       0x00002000   Zero   RW            1    STACK               startup_stm32f407xx.o
 
@@ -8459,7 +8449,7 @@ Image component sizes
          0          0       2052          0          0      13501   commontables.o
         76         18          0          8          0       1483   crc.o
        176         10        768          0          0       3416   crcs.o
-      1540        266         48         16        288      10272   dail_task.o
+      1540        268         48         16        288      10268   dail_task.o
          0          0          0          0         48       1026   dart_offset.o
        492         26         72         12        468      10087   detect_task.o
        156          4          0          0          0        830   dma.o
@@ -8474,7 +8464,7 @@ Image component sizes
        124          4         12          0          0       1971   ist8310driver.o
        112         22          0          0          0       3859   ist8310driver_middleware.o
        138          0          0          0          0       3562   list.o
-      2348        190        104         56        576      22862   load_task.o
+      2348        190        104         56        576      22870   load_task.o
        380         38          0          0          0     764316   main.o
          0          0          0          0        720       2650   motor.o
        448         10          0          0          0     584286   pid.o
@@ -8483,7 +8473,7 @@ Image component sizes
        864         24          0         61        149      13961   referee.o
        216         22          0          2       2209       2367   referee_usart_task.o
        404         30          0          2         94       4389   remote_control.o
-       272         70          0         28          0       8425   shoot_task.o
+       272         70          0         28          0       8273   shoot_task.o
        344         32          0          0        280       1883   spi.o
         64         26        392          0      16384        844   startup_stm32f407xx.o
        116         18          0         12          0       8698   stm32f4xx_hal.o
@@ -8520,7 +8510,7 @@ Image component sizes
        138          0          0          0          0       4520   usbd_ioreq.o
 
     ----------------------------------------------------------------------
-     56210       2966       3788        836      53300    3163391   Object Totals
+     56210       2968       3788        836      53300    3163243   Object Totals
          0          0         32          0          0          0   (incl. Generated)
         86          0          4          9          4          0   (incl. Padding)
 
@@ -8589,9 +8579,9 @@ Image component sizes
 
       Code (inc. data)   RO Data    RW Data    ZI Data      Debug   
 
-     61120       3214       3800        852      53396    3124109   Grand Totals
-     61120       3214       3800        308      53396    3124109   ELF Image Totals (compressed)
-     61120       3214       3800        308          0          0   ROM Totals
+     61120       3216       3800        852      53396    3123961   Grand Totals
+     61120       3216       3800        308      53396    3123961   ELF Image Totals (compressed)
+     61120       3216       3800        308          0          0   ROM Totals
 
 ==============================================================================
 

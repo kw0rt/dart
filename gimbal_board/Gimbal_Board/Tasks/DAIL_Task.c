@@ -106,13 +106,13 @@ static void Yaw_Decision_Function(void)
 				Auto_Recog_Mode();
 				if( is_Lock )
 				{
-					yaw_motor_data.target_current = 0;
+					yaw->target_current = 0;
 				}
 					
 			}
 			else
 			{
-				yaw_motor_data.target_current = 0;
+				yaw->target_current = 0;
 			}
 		}
 	}
@@ -147,7 +147,7 @@ static void Trigger_Decision_Function(void)
 			else
 			{
 				Trigger_Length_Auto_Revise();
-				pitch->target_total_ecd = -route_step * -route_step * 38912; 
+				pitch->target_total_ecd = -route_step  * 38912; 
 				Trigger_Motor_Calculate(pitch);	
 			}
 		}
@@ -184,8 +184,8 @@ static void Scan_Mode(motor_data_t *yaw)
 static void Track_Mode(motor_data_t *yaw)
 {
 	offset = Dart_Offset[Fire_Number].yaw_offset + visible_offset;
-	yaw_motor_data.target_speed_rpm = PID_calc(&yaw_angle_PID, Rocket_Data_Receive.pos_x, offset);
-	yaw_motor_data.target_current = PID_calc(&yaw_speed_PID, yaw_motor_data.speed_rpm, yaw_motor_data.target_speed_rpm);
+	yaw->target_speed_rpm = PID_calc(&yaw_angle_PID, Rocket_Data_Receive.pos_x, offset);
+	yaw->target_current = PID_calc(&yaw_speed_PID, yaw->speed_rpm, yaw->target_speed_rpm);
 }
 
 static void Pre_Recog_mode(void)
@@ -335,6 +335,7 @@ static void Trigger_Motor_Calculate(motor_data_t *pitch)
 	}
 	else
 	{
+		pitch->target_speed_rpm = 0;
 		pitch->target_current = 0;
 	}
 }

@@ -121,8 +121,7 @@ static void Dart_Set(void)
  */
 void Fire(void)
 {
-	const shoot_pwm_config_t *cfg = &shoot_pwm_config;
-	TIM1->CCR4 = cfg->fire_pwm;
+	TIM1->CCR4 = shoot_pwm_config.fire_pwm;
 }
 
 /**
@@ -130,36 +129,35 @@ void Fire(void)
  */
 void Tension(void)
 {
-	const shoot_pwm_config_t *cfg = &shoot_pwm_config;
-	TIM1->CCR4 = cfg->tension_pwm;
+	TIM1->CCR4 = shoot_pwm_config.tension_pwm;
 }
 
-/**
- * @brief 装填设备向下函数
- */
-void Filling_device_Down(void)
-{
-	Set_Filling_Device_PWM(shoot_pwm_config.filling_down_ch1_pwm, 
-                          shoot_pwm_config.filling_down_ch2_pwm);
-}
+// /**
+//  * @brief 装填设备向下函数
+//  */
+// void Filling_device_Down(void)
+// {
+// 	Set_Filling_Device_PWM(shoot_pwm_config.filling_down_ch1_pwm, 
+//                           shoot_pwm_config.filling_down_ch2_pwm);
+// }
 
-/**
- * @brief 装填设备向上函数
- */
-void Filling_device_Up(void)
-{
-	Set_Filling_Device_PWM(shoot_pwm_config.filling_up_ch1_pwm, 
-                          shoot_pwm_config.filling_up_ch2_pwm);
-}
+// /**
+//  * @brief 装填设备向上函数
+//  */
+// void Filling_device_Up(void)
+// {
+// 	Set_Filling_Device_PWM(shoot_pwm_config.filling_up_ch1_pwm, 
+//                           shoot_pwm_config.filling_up_ch2_pwm);
+// }
 
-/**
- * @brief 装填设备中间函数
- */
-void Filling_device_Middle(void)
-{
-	Set_Filling_Device_PWM(shoot_pwm_config.filling_mid_ch1_pwm, 
-                          shoot_pwm_config.filling_mid_ch2_pwm);
-}
+// /**
+//  * @brief 装填设备中间函数
+//  */
+// void Filling_device_Middle(void)
+// {
+// 	Set_Filling_Device_PWM(shoot_pwm_config.filling_mid_ch1_pwm, 
+//                           shoot_pwm_config.filling_mid_ch2_pwm);
+// }
 
 /**
  * @brief 飞镖滑行控制
@@ -195,8 +193,7 @@ static void Dart_Glide(void)
  */
 static void Trigger_Glide(void)
 {
-	const shoot_pwm_config_t *cfg = &shoot_pwm_config;
-	TIM1->CCR3 = cfg->glide_pwm;
+	TIM1->CCR3 = shoot_pwm_config.glide_pwm;
 }
 
 /**
@@ -204,6 +201,5 @@ static void Trigger_Glide(void)
  */
 static void Trigger_Reset(void)
 {
-	const shoot_pwm_config_t *cfg = &shoot_pwm_config;
-	TIM1->CCR3 = cfg->glide_reset_pwm;
+	TIM1->CCR3 = shoot_pwm_config.glide_reset_pwm;
 }
