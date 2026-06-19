@@ -1,0 +1,7 @@
+{
+    "files.associations": {
+        "motor.h": "c",
+        "load_task.h": "c",
+        "cboard_to_nuc_usbd_communication.h": "c"
+    }
+}
