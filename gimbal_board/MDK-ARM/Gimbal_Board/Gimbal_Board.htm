@@ -3,7 +3,7 @@
 <title>Static Call Graph - [Gimbal_Board\Gimbal_Board.axf]</title></head>
 <body><HR>
 <H1>Static Call Graph for image Gimbal_Board\Gimbal_Board.axf</H1><HR>
-<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 5060750: Last Updated: Fri Jun 19 15:58:22 2026
+<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 5060750: Last Updated: Fri Jun 19 16:27:44 2026
 <BR><P>
 <H3>Maximum Stack Usage =        336 bytes + Unknown(Functions without stacksize, Cycles, Untraceable Function Pointers)</H3><H3>
 Call chain for Maximum Stack Depth:</H3>
@@ -1053,8 +1053,8 @@ Global Symbols
 <P><STRONG><a name="[263]"></a>HAL_CAN_AddTxMessage</STRONG> (Thumb, 226 bytes, Stack size 20 bytes, stm32f4xx_hal_can.o(i.HAL_CAN_AddTxMessage))
 <BR><BR>[Stack]<UL><LI>Max Depth = 20<LI>Call Chain = HAL_CAN_AddTxMessage
 </UL>
-<BR>[Called By]<UL><LI><a href="#[ed]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;send_motor_200_CAN2
-<LI><a href="#[1ae]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;send_motor_200_CAN1
+<BR>[Called By]<UL><LI><a href="#[1ae]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;send_motor_200_CAN1
+<LI><a href="#[ed]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;send_motor_200_CAN2
 </UL>
 
 <P><STRONG><a name="[e4]"></a>HAL_CAN_ConfigFilter</STRONG> (Thumb, 266 bytes, Stack size 8 bytes, stm32f4xx_hal_can.o(i.HAL_CAN_ConfigFilter))
@@ -2196,20 +2196,20 @@ Global Symbols
 </UL>
 <P><STRONG><a name="[e2]"></a>PID_calc</STRONG> (Thumb, 350 bytes, Stack size 0 bytes, pid.o(i.PID_calc))
 <BR><BR>[Called By]<UL><LI><a href="#[1aa]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;imu_temp_control
+<LI><a href="#[ba]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Calculate_Load_Motor_Current_with_Target_Angle
 <LI><a href="#[1e5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Trigger_Motor_Calculate
 <LI><a href="#[1e3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Trigger_Length_manual_Revise
 <LI><a href="#[bf]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Track_Mode
 <LI><a href="#[bd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Scan_Mode
 <LI><a href="#[1dd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Route_Init_Function
 <LI><a href="#[1c9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Manual_Mode
-<LI><a href="#[ba]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Calculate_Load_Motor_Current_with_Target_Angle
 </UL>
 
 <P><STRONG><a name="[1a2]"></a>PID_init</STRONG> (Thumb, 88 bytes, Stack size 0 bytes, pid.o(i.PID_init))
-<BR><BR>[Called By]<UL><LI><a href="#[e7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Yaw_Motor_Init
-<LI><a href="#[e8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Trigger_Motor_Init
-<LI><a href="#[1ac]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Load_Motor_Init
+<BR><BR>[Called By]<UL><LI><a href="#[1ac]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Load_Motor_Init
 <LI><a href="#[80]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;INS_Task
+<LI><a href="#[e7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Yaw_Motor_Init
+<LI><a href="#[e8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Trigger_Motor_Init
 </UL>
 
 <P><STRONG><a name="[1cd]"></a>PWM_init</STRONG> (Thumb, 24 bytes, Stack size 16 bytes, bsp_imu_pwm.o(i.PWM_init))
@@ -3611,10 +3611,10 @@ Global Symbols
 </UL>
 <BR>[Called By]<UL><LI><a href="#[c6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;osDelay
 <LI><a href="#[85]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;detect_task
-<LI><a href="#[82]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;DAIL_Task
-<LI><a href="#[83]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Shoot_Task
 <LI><a href="#[81]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LOAD_Task
 <LI><a href="#[84]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;referee_usart_task
+<LI><a href="#[82]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;DAIL_Task
+<LI><a href="#[83]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Shoot_Task
 </UL>
 
 <P><STRONG><a name="[270]"></a>vTaskInternalSetTimeOutState</STRONG> (Thumb, 12 bytes, Stack size 0 bytes, tasks.o(i.vTaskInternalSetTimeOutState))
@@ -4589,7 +4589,7 @@ Local Symbols
 <BR>[Called By]<UL><LI><a href="#[80]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;INS_Task
 </UL>
 
-<P><STRONG><a name="[b7]"></a>Auto_Load_ctrl</STRONG> (Thumb, 722 bytes, Stack size 40 bytes, load_task.o(i.Auto_Load_ctrl))
+<P><STRONG><a name="[b7]"></a>Auto_Load_ctrl</STRONG> (Thumb, 738 bytes, Stack size 40 bytes, load_task.o(i.Auto_Load_ctrl))
 <BR><BR>[Stack]<UL><LI>Max Depth = 56<LI>Call Chain = Auto_Load_ctrl &rArr; Load_WaitMs
 </UL>
 <BR>[Calls]<UL><LI><a href="#[b9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Load_WaitReset
@@ -4736,8 +4736,8 @@ Local Symbols
 <P><STRONG><a name="[1dd]"></a>Route_Init_Function</STRONG> (Thumb, 90 bytes, Stack size 16 bytes, dail_task.o(i.Route_Init_Function))
 <BR><BR>[Stack]<UL><LI>Max Depth = 16<LI>Call Chain = Route_Init_Function
 </UL>
-<BR>[Calls]<UL><LI><a href="#[1de]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;total_ecd_zero
-<LI><a href="#[e2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;PID_calc
+<BR>[Calls]<UL><LI><a href="#[e2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;PID_calc
+<LI><a href="#[1de]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;total_ecd_zero
 </UL>
 <BR>[Called By]<UL><LI><a href="#[ec]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Trigger_Decision_Function
 </UL>

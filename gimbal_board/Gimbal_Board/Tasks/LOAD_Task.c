@@ -273,6 +273,7 @@ static void Auto_Load_ctrl(void)
 	static uint8_t post_fire_stage = 0;
 	static TickType_t post_fire_start_tick = 0;
 	static uint8_t post_fire_wait_active = 0;
+	static uint8_t dart_launch_sec_flag = 0;
 
 	motor_data_t *left = &load_motor_data[0];
 	motor_data_t *right = &load_motor_data[1];
@@ -348,7 +349,7 @@ static void Auto_Load_ctrl(void)
 		}
 		case 5:
 		{
-			if(Fire_Number%2 == 0)
+			if(!dart_launch_sec_flag)
 			{
 				if (is_Lock == 1 && Trigger_Fire_Flag == 1)
 				{
@@ -386,6 +387,7 @@ static void Auto_Load_ctrl(void)
 								{
 									Load_State = 1;
 									post_fire_stage = 0;
+									dart_launch_sec_flag = 1;
 									Load_WaitReset(&post_fire_wait_active, &post_fire_start_tick);
 								}
 							}
@@ -437,6 +439,7 @@ static void Auto_Load_ctrl(void)
 									if (Load_WaitMs(&post_fire_wait_active, &post_fire_start_tick, 300))
 									{
 										Load_State = (Fire_Number == 2) ? 7 : 1;
+										dart_launch_sec_flag = 0;
 										post_fire_stage = 0;
 										Load_WaitReset(&post_fire_wait_active, &post_fire_start_tick);
 									}
